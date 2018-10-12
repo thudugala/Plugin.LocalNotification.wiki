@@ -8,12 +8,11 @@ You can set the notification Icon by setting the following property from inside 
 LocalNotificationService.NotificationIconId = Resource.Drawable.YOU_ICON_HERE
 ```
 
-or
+Scheduled local notifications will persist after device reboot, if permission is set and SDK more than 5.0 Lollipop (API 21)
 
-By adding icon.png to Resources\drawable
-
-![](https://raw.githubusercontent.com/tmt242001/Plugin.LocalNotification/master/Screenshots/AndroidNotificationIcon.png)
-
+```XML
+<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+```
 #### Setup
 
 To receive Local Notification tap event.
