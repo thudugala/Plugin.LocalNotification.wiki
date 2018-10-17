@@ -50,5 +50,15 @@ public partial class AppDelegate : global::Xamarin.Forms.Platform.iOS.FormsAppli
 		
 		.....
 	}
+
+	// This method only requires for iOS 8 , 9
+        public override void ReceivedLocalNotification(UIApplication application, UILocalNotification notification)
+        {
+            //Change UIApplicationState to suit different situations
+            if (UIApplication.SharedApplication.ApplicationState != UIApplicationState.Active)
+            {
+                LocalNotificationService.NotifyNotificationTapped(notification);
+            }
+        }
 }
 ```
