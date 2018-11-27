@@ -5,3 +5,4 @@ Only support .Net Standard 2, does not support Xamarin PCL.
 #### No alert sound or ring when notification appears
 
 Check your device settings like 'Vibration intensity' and 'Notification volume'. 
+In iOS, sound is only played when app is not in foreground.
