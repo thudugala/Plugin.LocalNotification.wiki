@@ -1,23 +1,38 @@
+# Plugin.LocalNotification
+The local notification plugin provides a way to show local notifications from Xamarin.Forms apps.
+
+# Setup
+
+- `Plugin.LocalNotification` Available on NuGet: https://www.nuget.org/packages/Plugin.LocalNotification
+- Install into your platform-specific projects (iOS/Android), and any .NET Standard 2.0 projects required for your app.
+
+## Platform Support
+
+|Platform|Supported|Version|Notes|
+| ------------------- | :-----------: | :------------------: | :------------------: |
+|Xamarin.iOS|Yes|iOS 10+| |
+|Xamarin.Android|Yes|API 21+|Project should [target Android framework 8.1+](https://docs.microsoft.com/en-us/xamarin/android/app-fundamentals/android-api-levels?tabs=vswin#framework)|
+
+# Usage
+
 ### Show local notification
 
 ```csharp
-var notificationService = DependencyService.Get<ILocalNotificationService>();
 var notification = new Plugin.LocalNotification.LocalNotification
 {
     NotificationId = 100,
     Title = "Test",
-    Description = "Test Description"
+    Description = "Test Description",
     ReturningData = "Dummy data", // Returning data when tapped on notification.
-    NotifyTime = DateTime.Now.AddSeconds(30) // Used for Scheduling local notification.
+    NotifyTime = DateTime.Now.AddSeconds(30) // Used for Scheduling local notification, if not specified notification will show immediately.
 };
-notificationService.Show(notification);
+NotificationCenter.Current.Show(notification);
 ```
 
 ### Cancel a local notification
 
 ```csharp
-var notificationService = DependencyService.Get<ILocalNotificationService>();
-notificationService.Cancel(100);
+NotificationCenter.Current.Cancel(100);
 ```
 
 ### Receive local notification tap event
@@ -30,8 +45,7 @@ public partial class App : Application
 		InitializeComponent();
 
 		// Local Notification tap event listener
-		MessagingCenter.Instance.Subscribe<LocalNotificationTappedEvent>(this,
-			typeof(LocalNotificationTappedEvent).FullName, OnLocalNotificationTapped);
+		NotificationCenter.Current.NotificationTapped += OnLocalNotificationTapped;
 
 		MainPage = new MainPage();
 	}
@@ -43,3 +57,60 @@ public partial class App : Application
 }
 ```
 
+# Platform Specific Notes
+
+### Android
+
+Notification Icon must be set for notification to appear. 
+
+You can set the notification Icon by setting the following property from inside your Android project:
+
+```csharp
+NotificationCenter.NotificationIconId = Resource.Drawable.YOU_ICON_HERE
+```
+
+Scheduled local notifications will persist after device reboot, if permission is set and SDK more than 5.0 Lollipop (API 21)
+
+```XML
+<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+```
+
+#### Setup
+
+To receive Local Notification tap event.
+Include the following code in the OnNewIntent() method of MainActivity:
+
+```csharp
+public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompatActivity
+{
+	protected override void OnCreate(Bundle savedInstanceState)
+	{
+		.....	
+		NotificationCenter.NotifyNotificationTapped(Intent);
+	}
+
+	protected override void OnNewIntent(Intent intent)
+	{
+		NotificationCenter.NotifyNotificationTapped(intent);
+		base.OnNewIntent(intent);
+	}
+}
+```
+
+### iOS
+
+#### Setup
+
+You must get permission from the user to allow the app to show local notifications.
+Also, To receive Local Notification tap event.
+Include the following code in the FinishedLaunching() method of AppDelegate:
+
+```csharp
+public partial class AppDelegate : global::Xamarin.Forms.Platform.iOS.FormsApplicationDelegate
+{        
+	public override void WillEnterForeground(UIApplication uiApplication)
+        {
+            Plugin.LocalNotification.NotificationCenter.ResetApplicationIconBadgeNumber(uiApplication);
+        }
+}
+```
