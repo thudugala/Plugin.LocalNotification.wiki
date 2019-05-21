@@ -22,4 +22,4 @@ Add the sound file under Resources\raw (create raw folder if does not exist)
 
 Add the sound file under Resources.
 
-[[https://github.com/thudugala/Plugin.Glypher/blob/master/screenshots/SoundFileMap.png|alt=Sound file map]]
+[[https://github.com/thudugala/Plugin.LocalNotification/blob/master/Screenshots/SoundFileMap.png|alt=Sound file map]]
