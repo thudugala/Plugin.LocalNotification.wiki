@@ -6,3 +6,12 @@ Only support .Net Standard 2, does not support Xamarin PCL.
 
 Check your device settings like 'Vibration intensity' and 'Notification volume'. 
 In iOS, sound is only played when app is not in foreground.
+
+#### What happens when notification Id is same for 2 notifications shown at the same time ?
+
+Your second notification with the same notification id will replace the first one. Use different number ranges, if you want to see 2 notifications at the same time. Prefix notification id.
+
+#### Do I need to cancel notifications ?
+
+No. 
+But in Android if you set the `NotificationRequest.Android.AutoCancel` to `false` then you have to cancel it manually. 
