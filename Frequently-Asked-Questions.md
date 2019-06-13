@@ -15,3 +15,7 @@ Your second notification with the same notification id will replace the first on
 
 No. 
 But in Android if you set the `NotificationRequest.Android.AutoCancel` to `false` then you have to cancel it manually. 
+
+### Error CS0117: 'NotificationCenter' does not contain a definition for 'NotifyNotificationTapped' (CS0117)
+
+Set Android Target Framework to Andoid 9 
