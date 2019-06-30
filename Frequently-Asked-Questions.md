@@ -1,3 +1,7 @@
+#### Enabling D8 causes Build to fail.
+It's a Xamarin.Android Bug
+https://github.com/xamarin/AndroidSupportComponents/issues/168
+
 #### Could not install package 'Plugin.LocalNotification'. You are trying to install this package into a project that targets '.NETPortable,Version=v4.5,Profile=Profile111'
 
 Only support .Net Standard 2, does not support Xamarin PCL. 
