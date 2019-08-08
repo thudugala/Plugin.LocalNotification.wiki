@@ -1,3 +1,7 @@
+#### Cannot access ListenableFuture
+
+Please look at [#27](https://github.com/thudugala/Plugin.LocalNotification/issues/27). Issue is fixed in VS 16.2.1 (Xamarin.Android 9.4.1.0)
+
 #### Enabling D8 causes Build to fail.
 It's a Xamarin.Android Bug
 https://github.com/xamarin/AndroidSupportComponents/issues/168
