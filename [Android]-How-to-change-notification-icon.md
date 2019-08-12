@@ -10,7 +10,7 @@ var notification = new NotificationRequest
     Description = "Test Description",
     Android =
     {
-        IconName = "my_icon.png"
+        IconName = "my_icon"
     }
 };
 NotificationCenter.Current.Show(notification);
