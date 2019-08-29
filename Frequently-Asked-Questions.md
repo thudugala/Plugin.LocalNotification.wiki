@@ -1,3 +1,6 @@
+#### [Android] Scheduled Local Notifications are not shown on time
+ It is by design. [#37](https://github.com/thudugala/Plugin.LocalNotification/issues/37)
+
 #### Cannot access ListenableFuture
 
 Please look at [#27](https://github.com/thudugala/Plugin.LocalNotification/issues/27). Issue is fixed in VS 16.2.1 (Xamarin.Android 9.4.1.0)
