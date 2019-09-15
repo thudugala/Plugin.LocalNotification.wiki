@@ -18,7 +18,9 @@ NotificationCenter.Current.Show(notification);
 
 Add the sound file under Resources\raw (create raw folder if does not exist)
 
-When Android >= 26, Sound must be set in Channel level. (After Version 4.0.0)
+When Android >= 26, Sound must be set in Channel level. (After Version 4.0.0).
+
+Create different Notification Channels with different names if you want to play different sound files.
 
 ```csharp
 public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompatActivity
