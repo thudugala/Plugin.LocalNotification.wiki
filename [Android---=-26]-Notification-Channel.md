@@ -40,7 +40,7 @@ public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompa
 # How to set the Channel Id when sending a notification.
 
 ```csharp
-var notification = new Plugin.LocalNotification.LocalNotification
+var notification = new NotificationRequest
 {
     NotificationId = 100,
     Title = "Test",
