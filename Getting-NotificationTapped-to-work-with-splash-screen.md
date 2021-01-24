@@ -1,0 +1,29 @@
+Since Xamarin.Forms does not support splashscreen itself, adding new Splashscreen Activity often "breaks" the component initialization at startup
+
+In order to make the NotificationTapped event working, you must pass the data from the original Intent (SplashScreen Activity) to your Main Activity intent.
+
+```cs
+[Activity(Theme = "@style/SplashTheme",
+        NoHistory = true ,
+        MainLauncher = true)]
+    public class SplashActivity : Activity
+    {        
+        protected override void OnCreate(Bundle savedInstanceState)
+        {
+            base.OnCreate(savedInstanceState);
+
+            var data = Intent.GetStringExtra(NotificationCenter.ExtraReturnDataAndroid);
+            var mainIntent = new Intent(Application.Context, typeof(MainActivity));
+
+            mainIntent.SetFlags(ActivityFlags.SingleTop);
+            if (!string.IsNullOrWhiteSpace(data))
+            {
+                mainIntent.PutExtra(ExtraReturnDataAndroid, data);
+            }
+
+            StartActivity(mainIntent);
+        }
+    }
+`
+
+Thank you @jslachta, @thomasgalliker and @angelru
