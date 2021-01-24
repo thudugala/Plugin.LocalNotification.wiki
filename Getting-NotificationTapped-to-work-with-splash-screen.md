@@ -26,4 +26,6 @@ In order to make the NotificationTapped event working, you must pass the data fr
     }
 ```
 
+Also look at https://progrunning.net/best-way-to-create-a-splash-screen-in-xamarin-forms-android-project/ 
+
 Thank you @jslachta, @thomasgalliker and @angelru
