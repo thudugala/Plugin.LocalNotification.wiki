@@ -24,6 +24,6 @@ In order to make the NotificationTapped event working, you must pass the data fr
             StartActivity(mainIntent);
         }
     }
-`
+```
 
 Thank you @jslachta, @thomasgalliker and @angelru
