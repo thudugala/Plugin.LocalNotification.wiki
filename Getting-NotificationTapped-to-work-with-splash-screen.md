@@ -28,4 +28,7 @@ In order to make the NotificationTapped event working, you must pass the data fr
 
 Also look at https://progrunning.net/best-way-to-create-a-splash-screen-in-xamarin-forms-android-project/ 
 
-Thank you @jslachta, @thomasgalliker and @angelru
+You can override OnCreate or OnResume in SplashActivity.
+Also Add LaunchMode = LaunchMode.SingleTask to MainActivity this is to prevent the app from relaunching upon notification tapped
+
+Thank you @jslachta, @thomasgalliker, @angelru and @maxchu92
