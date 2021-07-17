@@ -1,16 +1,5 @@
-<img src="Screenshots/icon.png" alt="icon" width="64px" >
-
-[![Build status](https://ci.appveyor.com/api/projects/status/e02wtx7qx3yf10xa?svg=true)](https://ci.appveyor.com/project/tmt242001/plugin-localnotification) 
-![CI](https://github.com/thudugala/Plugin.LocalNotification/workflows/CI/badge.svg?branch=master)
-[![NuGet](https://img.shields.io/nuget/v/Plugin.LocalNotification.svg)](https://www.nuget.org/packages/Plugin.LocalNotification/) 
-[![NuGet](https://img.shields.io/nuget/dt/Plugin.LocalNotification.svg)](https://www.nuget.org/packages/Plugin.LocalNotification/)
-
-# Plugin.LocalNotification
-The local notification plugin provides a way to show local notifications from Xamarin.Forms apps.
-
 # Setup
 
-- `Plugin.LocalNotification` Available on NuGet: https://www.nuget.org/packages/Plugin.LocalNotification
 - Install into your platform-specific projects (iOS/Android), and any .NET Standard 2.1 projects required for your app.
 - Must Use Xamarin.Forms 4.5.0.356 or above.
 
