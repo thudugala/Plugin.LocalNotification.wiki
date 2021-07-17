@@ -1,4 +1,4 @@
-_From Version above version 4.0.0_
+_From Version 4.0.0 and above_
 
 You can change notification icon by setting NotificationRequest.Android.IconName
 
