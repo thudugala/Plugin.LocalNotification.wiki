@@ -1,8 +1,8 @@
+_From version 7.0.0 and above_
+
 # Usage
 
 ### Register Categories with actions
-
-From version 7.0.0 and above
 
 Setup Categories at the beginning of the app
 
