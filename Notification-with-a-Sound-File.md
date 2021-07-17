@@ -1,5 +1,3 @@
-# Usage
-
 ### Show local notification
 
 ```csharp
