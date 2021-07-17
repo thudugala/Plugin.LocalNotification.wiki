@@ -1,7 +1,5 @@
 _From version 7.0.0 and above_
 
-# Usage
-
 ### Register Categories with actions
 
 Setup Categories at the beginning of the app
