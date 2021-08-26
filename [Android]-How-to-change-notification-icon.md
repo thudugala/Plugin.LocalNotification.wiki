@@ -1,6 +1,4 @@
-_From Version 4.0.0 and above_
-
-You can change notification icon by setting NotificationRequest.Android.IconName
+You can change notification icon by setting NotificationRequest.Android.IconSmallName
 
 ```cs
 var notification = new NotificationRequest
@@ -10,12 +8,21 @@ var notification = new NotificationRequest
     Description = "Test Description",
     Android =
     {
-        IconName = "my_icon"
+        IconSmallName =
+        {
+              ResourceName = "my_icon",
+        }            
     }
 };
-NotificationCenter.Current.Show(notification);
+await NotificationCenter.Current.Show(notification);
 ```
 
 after that add "my_icon.png" to Android Project Resources/drawable
 
 ![image](https://user-images.githubusercontent.com/4112014/59819463-10e23a00-937c-11e9-86b6-4acf619b9ff1.png)
+
+Set the small icon to use in the notification layouts. Different classes of devices may return different sizes. See the UX guidelines for more information on how to design these icons.
+
+### If Icon not displaying in notification, white square shown instead
+
+Please folllow Google's Design Guidelines https://material.io/design/platform-guidance/android-notifications.html#behavior
