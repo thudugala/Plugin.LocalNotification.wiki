@@ -1,6 +1,7 @@
 #### Scheduled Local Notifications are not shown for short periods
 
 When setting the repeat interval for very short periods, please make sure switch Battery Optimizations and Power usage Optimizations 
+[#251](https://github.com/thudugala/Plugin.LocalNotification/issues/251)
 
 #### [Android] Scheduled Local Notifications are not shown on time
  It is by design. [#37](https://github.com/thudugala/Plugin.LocalNotification/issues/37)
