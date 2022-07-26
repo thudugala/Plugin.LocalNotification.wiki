@@ -57,7 +57,7 @@ var notification = new NotificationRequest
         NotifyTime = DateTime.Now.AddSeconds(30) // Used for Scheduling local notification, if not specified notification will show immediately.
     }
 };
-await NotificationCenter.Current.Show(notification);
+await LocalNotificationCenter.Current.Show(notification);
 ```
 
 ### Receive local notification tap event
@@ -70,7 +70,7 @@ public partial class App : Application
 		InitializeComponent();
 
 		// Local Notification tap event listener
-		NotificationCenter.Current.NotificationActionTapped += OnNotificationActionTapped;
+		LocalNotificationCenter.Current.NotificationActionTapped += OnNotificationActionTapped;
 
 		MainPage = new MainPage();
 	}
