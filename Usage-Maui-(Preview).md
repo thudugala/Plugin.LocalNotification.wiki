@@ -10,6 +10,7 @@ The local notification plugin provides a way to show local notifications from .N
 # Setup
 
 - `Plugin.LocalNotification` Available on NuGet: https://www.nuget.org/packages/Plugin.LocalNotification
+- Install Version 10.0.0 above
 
 ## Platform Support
 
