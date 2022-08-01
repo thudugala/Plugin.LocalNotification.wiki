@@ -48,6 +48,7 @@ Create different Notification Channels with different names if you want to play 
 
 #### .Net MAUI
 
+```cs
 public static class MauiProgram
 {
 	public static MauiApp CreateMauiApp()
@@ -55,12 +56,7 @@ public static class MauiProgram
 		var builder = MauiApp.CreateBuilder();
 		builder
 			.UseMauiApp<App>()
-			.ConfigureFonts(fonts =>
-			{
-				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
-			})
-			//.UseLocalNotification();
+			....
 			.UseLocalNotification(config =>
 			{
                                 config.AddAndroid(android =>
@@ -74,6 +70,7 @@ public static class MauiProgram
                return builder.Build();
 	}
 }
+```
 
 #### Xamarin.Forms
 
