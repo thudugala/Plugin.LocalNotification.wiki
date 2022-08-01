@@ -14,15 +14,15 @@ var notification = new NotificationRequest
         }            
     }
 };
-await NotificationCenter.Current.Show(notification);
+await LocalNotificationCenter.Current.Show(notification);
 ```
 
 after that add "my_icon.png" to Android Project Resources/drawable
 
 ![image](https://user-images.githubusercontent.com/4112014/59819463-10e23a00-937c-11e9-86b6-4acf619b9ff1.png)
 
-Set the small icon to use in the notification layouts. Different classes of devices may return different sizes. See the UX guidelines for more information on how to design these icons.
+Set the small icon to use in the notification layouts. Different classes of devices may return in different sizes. See the UX guidelines for more information on how to design these icons.
 
-### If Icon not displaying in notification, white square shown instead
+### If Icon not displaying in the notification, a white square is shown instead
 
-Please folllow Google's Design Guidelines https://material.io/design/platform-guidance/android-notifications.html#behavior
+Please follow Google's Design Guidelines https://material.io/design/platform-guidance/android-notifications.html#behavior
