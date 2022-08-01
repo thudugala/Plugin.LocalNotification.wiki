@@ -1,6 +1,6 @@
 # Setting up Notification Channels
 
-# .Net MAUI
+## .Net MAUI
 
 ```cs
 public static class MauiProgram
@@ -35,7 +35,7 @@ public static class MauiProgram
 }
 ```
 
-# Xamarin.Forms
+## Xamarin.Forms
 
 ```csharp
 public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompatActivity
@@ -74,7 +74,7 @@ public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompa
 }
 ```
 
-# How to set the Channel Id when sending a notification.
+## How to set the Channel Id when sending a notification.
 
 ```csharp
 var notification = new NotificationRequest
