@@ -49,7 +49,7 @@ public partial class App : Application
 		InitializeComponent();
 
 		// Local Notification tap event listener
-		NotificationCenter.Current.NotificationActionTapped += OnNotificationActionTapped;
+		LocalNotificationCenter.Current.NotificationActionTapped += OnNotificationActionTapped;
 
 		MainPage = new MainPage();
 	}
