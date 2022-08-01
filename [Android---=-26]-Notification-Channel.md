@@ -1,5 +1,42 @@
 # Setting up Notification Channels
 
+# .Net MAUI
+
+```cs
+public static class MauiProgram
+{
+	public static MauiApp CreateMauiApp()
+	{
+		var builder = MauiApp.CreateBuilder();
+		builder
+			.UseMauiApp<App>()
+			.....			
+			.UseLocalNotification(config =>
+			{                
+                                config.AddAndroid(android =>
+				{
+					android.AddChannel(new NotificationChannelRequest
+					{
+						Id = $"my_channel_01",
+                                                Name = "General",
+                                                Description = "General",
+					});
+                                        android.AddChannel(new NotificationChannelRequest
+					{
+						Id = $"my_channel_02",
+                                                Name = "Special",
+                                                Description = "Special",
+					});
+				});
+			});
+        
+                return builder.Build();
+	}
+}
+```
+
+# Xamarin.Forms
+
 ```csharp
 public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompatActivity
 {
