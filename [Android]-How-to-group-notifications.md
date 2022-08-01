@@ -1,8 +1,8 @@
 _From Version 5.0.1 and above_
 
-You can group notification by setting NotificationRequest.Android.Group and NotificationRequest.Android.IsGroupSummary
+You can group notifications by setting NotificationRequest.Android.Group and NotificationRequest.Android.IsGroupSummary
 
-First you must create the Summary notification 
+First, you must create the Summary notification 
 
 ```cs
 var notification = new NotificationRequest
@@ -16,7 +16,7 @@ var notification = new NotificationRequest
         IsGroupSummary = true
     }
 };
-NotificationCenter.Current.Show(notification);
+LocalNotificationCenter.Current.Show(notification);
 ```
 
 Then you can create child notification for the group
@@ -32,7 +32,7 @@ var notification = new NotificationRequest
         Group = "example.GROUP_01"
     }
 };
-NotificationCenter.Current.Show(notification);
+LocalNotificationCenter.Current.Show(notification);
 
 var notification = new NotificationRequest
 {
@@ -44,5 +44,5 @@ var notification = new NotificationRequest
         Group = "example.GROUP_01"
     }
 };
-NotificationCenter.Current.Show(notification);
+LocalNotificationCenter.Current.Show(notification);
 ```
