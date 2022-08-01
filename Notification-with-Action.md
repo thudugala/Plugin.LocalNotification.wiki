@@ -5,7 +5,7 @@ _From version 7.0.0 and above_
 Setup Categories at the beginning of the app
 
 ```csharp
- NotificationCenter.Current.RegisterCategoryList(new HashSet<NotificationCategory>(new List<NotificationCategory>()
+ LocalNotificationCenter.Current.RegisterCategoryList(new HashSet<NotificationCategory>(new List<NotificationCategory>()
             {
                 new NotificationCategory(NotificationCategoryType.Status)
                 {
