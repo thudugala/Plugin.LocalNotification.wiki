@@ -4,6 +4,57 @@ _From version 7.0.0 and above_
 
 Setup Categories at the beginning of the app
 
+## .Net MAUI
+
+```csharp
+public static class MauiProgram
+{
+	public static MauiApp CreateMauiApp()
+	{
+		var builder = MauiApp.CreateBuilder();
+		builder
+			.UseMauiApp<App>()
+                        ....
+			.UseLocalNotification(config =>
+			{
+                        	config.AddCategory(new NotificationCategory(NotificationCategoryType.Status)
+                        	{
+                                	ActionList = new HashSet<NotificationAction>(new List<NotificationAction>()
+                    			{
+                        			new NotificationAction(100)
+                        			{
+                            				Title = "Hello",
+                            				Android =
+                            				{
+                                				LaunchAppWhenTapped = true,
+                                				IconName =
+                                				{
+                                    					ResourceName = "i2"
+                                				}
+                            				}
+                        			},
+                        			new NotificationAction(101)
+                        			{
+                            				Title = "Close",
+                            				Android =
+                            				{
+                                				LaunchAppWhenTapped = false,
+                                				IconName =
+                                				{
+                                    					ResourceName = "i3"
+                                				}
+                            				}
+                        			}                                	
+                    			})
+                		});
+			});
+                return builder.Build();
+	}
+}
+```
+
+## Xamarin.Forms
+
 ```csharp
  LocalNotificationCenter.Current.RegisterCategoryList(new HashSet<NotificationCategory>(new List<NotificationCategory>()
             {
