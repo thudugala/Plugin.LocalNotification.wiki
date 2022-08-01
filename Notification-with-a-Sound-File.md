@@ -9,7 +9,7 @@ var notification = new NotificationRequest
     // if not specified, default sound will be played. In Android, this must be set in channel level. 
     Sound = Device.RuntimePlatform == Device.Android ?  "<file name without extension>" : "file name with extension", 
 };
-NotificationCenter.Current.Show(notification);
+LocalNotificationCenter.Current.Show(notification);
 ```
 
 ### Android
@@ -27,8 +27,8 @@ public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompa
 	{
                 .....
                 // Must create a Notification Channel when API >= 26
-                // you can created multiple Notification Channels with different names.
-                NotificationCenter.CreateNotificationChannel(
+                // you can create multiple Notification Channels with different names.
+                LocalNotificationCenter.CreateNotificationChannel(
                         new Plugin.LocalNotification.Platform.Droid.NotificationChannelRequest
                         {
                                 Sound = Resource.Raw.<file name without extension>.ToString()
@@ -36,12 +36,12 @@ public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompa
 		.....	
                 LoadApplication(new App());
 		.....	
-		NotificationCenter.NotifyNotificationTapped(Intent);
+		LocalNotificationCenter.NotifyNotificationTapped(Intent);
 	}
 
 	protected override void OnNewIntent(Intent intent)
 	{
-		NotificationCenter.NotifyNotificationTapped(intent);
+		LocalNotificationCenter.NotifyNotificationTapped(intent);
 		base.OnNewIntent(intent);
 	}
 }
