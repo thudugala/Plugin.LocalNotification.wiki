@@ -1,12 +1,28 @@
 ### Show local notification
 
+## .Net MAUI
+
 ```csharp
 var notification = new NotificationRequest
 {
     NotificationId = 100,
     Title = "Test",
     Description = "Test Description",
-    // if not specified, default sound will be played. In Android, this must be set in channel level. 
+    // if not specified, default sound will be played. In Android, this must be set at the channel level. 
+    Sound = DeviceInfo.Platform == DevicePlatform.Android ?  "<file name without extension>" : "file name with extension", 
+};
+LocalNotificationCenter.Current.Show(notification);
+```
+
+## Xamarin.Forms
+
+```csharp
+var notification = new NotificationRequest
+{
+    NotificationId = 100,
+    Title = "Test",
+    Description = "Test Description",
+    // if not specified, default sound will be played. In Android, this must be set at the channel level. 
     Sound = Device.RuntimePlatform == Device.Android ?  "<file name without extension>" : "file name with extension", 
 };
 LocalNotificationCenter.Current.Show(notification);
@@ -14,11 +30,52 @@ LocalNotificationCenter.Current.Show(notification);
 
 ### Android
 
-Add the sound file under Resources\raw (create raw folder if does not exist)
+#### .Net MAUI
 
-When Android >= 26, Sound must be set in Channel level. (After Version 4.0.0).
+Add the sound file under Platforms\Android\Resources\raw (create the raw folder if does not exist)
+
+![image](https://user-images.githubusercontent.com/4112014/182258442-855875eb-5b1a-464c-a193-61c6610b9c67.png)
+
+#### Xamarin.Forms
+
+Add the sound file under Resources\raw (create the raw folder if does not exist)
+
+![image](https://user-images.githubusercontent.com/4112014/182258673-62071179-8760-47ba-bcd3-430369ca581b.png)
+
+> When Android >= 26, Sound must be set in Channel level. (After Version 4.0.0).
 
 Create different Notification Channels with different names if you want to play different sound files.
+
+#### .Net MAUI
+
+public static class MauiProgram
+{
+	public static MauiApp CreateMauiApp()
+	{
+		var builder = MauiApp.CreateBuilder();
+		builder
+			.UseMauiApp<App>()
+			.ConfigureFonts(fonts =>
+			{
+				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
+				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+			})
+			//.UseLocalNotification();
+			.UseLocalNotification(config =>
+			{
+                                config.AddAndroid(android =>
+				{
+					android.AddChannel(new NotificationChannelRequest
+					{
+						Sound = "good_things_happen"
+					});
+				});
+			});
+               return builder.Build();
+	}
+}
+
+#### Xamarin.Forms
 
 ```csharp
 public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompatActivity
@@ -51,4 +108,4 @@ public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompa
 
 Add the sound file under Resources.
 
-[[https://github.com/thudugala/Plugin.LocalNotification/blob/master/Screenshots/SoundFileMap.png|alt=Sound file map]]
+![image](https://user-images.githubusercontent.com/4112014/182259040-12281bad-ebcf-41ad-8214-f6ad9f8e644d.png)
