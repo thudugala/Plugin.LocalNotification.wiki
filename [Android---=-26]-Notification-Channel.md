@@ -8,7 +8,7 @@ public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompa
                 .....
                 // Must create a Notification Channel when API >= 26
                 // you can created multiple Notification Channels with different names.
-                NotificationCenter.CreateNotificationChannel(
+                LocalNotificationCenter.CreateNotificationChannel(
                         new Plugin.LocalNotification.Platform.Droid.NotificationChannelRequest
                         {
                                 Id = $"my_channel_01",
@@ -16,7 +16,7 @@ public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompa
                                 Description = "General",
                         });
 
-                NotificationCenter.CreateNotificationChannel(
+                LocalNotificationCenter.CreateNotificationChannel(
                         new Plugin.LocalNotification.Platform.Droid.NotificationChannelRequest
                         {
                                 Id = $"my_channel_02",
@@ -26,12 +26,12 @@ public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompa
 		.....	
                 LoadApplication(new App());
 		.....	
-		NotificationCenter.NotifyNotificationTapped(Intent);
+		LocalNotificationCenter.NotifyNotificationTapped(Intent);
 	}
 
 	protected override void OnNewIntent(Intent intent)
 	{
-		NotificationCenter.NotifyNotificationTapped(intent);
+		LocalNotificationCenter.NotifyNotificationTapped(intent);
 		base.OnNewIntent(intent);
 	}
 }
@@ -47,7 +47,7 @@ var notification = new NotificationRequest
     Description = "Test Description"    
 };
 notification.Android.ChannelId = "my_channel_01";
-NotificationCenter.Current.Show(notification);
+LocalNotificationCenter.Current.Show(notification);
 ```
 
 
