@@ -1,4 +1,4 @@
-You can change notification icon by setting NotificationRequest.Android.IconSmallName
+You can change the notification icon by setting NotificationRequest.Android.IconSmallName
 
 ```cs
 var notification = new NotificationRequest
@@ -16,6 +16,13 @@ var notification = new NotificationRequest
 };
 await LocalNotificationCenter.Current.Show(notification);
 ```
+## .Net MAUI
+
+after that add "my_icon.png" to Resources/Images
+
+![image](https://user-images.githubusercontent.com/4112014/182257903-dafd4192-b6f9-4388-b4a7-1d26e5606ebb.png)
+
+## Xamarin.Forms
 
 after that add "my_icon.png" to Android Project Resources/drawable
 
