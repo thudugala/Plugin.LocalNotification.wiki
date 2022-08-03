@@ -52,6 +52,9 @@ var notification = new NotificationRequest
 await LocalNotificationCenter.Current.Show(notification);
 ```
 
+> #### Using MVVM
+> You can use INotificationService without LocalNotificationCenter.Current as it is dependency injected
+
 ### Receive local notification tap event
 
 ```csharp
