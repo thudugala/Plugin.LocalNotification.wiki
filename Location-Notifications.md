@@ -74,3 +74,52 @@ var notification = new NotificationRequest
 };
 LocalNotificationCenter.Current.Show(notification);
 ```
+
+# Setup
+
+## iOS
+
+### .Net MAUI
+
+```cs
+public static class MauiProgram
+{
+	public static MauiApp CreateMauiApp()
+	{
+		var builder = MauiApp.CreateBuilder();
+		builder
+			.UseMauiApp<App>()
+			...
+			.UseLocalNotification(config =>
+			{
+                		config.AddiOS(iOS =>
+                		{
+                    			iOS.SetPermission(new iOSNotificationPermission
+                    			{
+                        			LocationAuthorization = iOSLocationAuthorization.WhenInUse
+                    			});
+                		});
+            		});
+
+        	return builder.Build();
+	}
+}
+```
+
+### Xamarin.Forms
+
+```cs
+public partial class AppDelegate : global::Xamarin.Forms.Platform.iOS.FormsApplicationDelegate
+{	
+	public override bool FinishedLaunching(UIApplication app, NSDictionary options)
+	{
+		global::Xamarin.Forms.Forms.Init();
+
+		LocalNotificationCenter.RequestLocationPermission(iOSLocationAuthorization.WhenInUse);
+
+		LoadApplication(new App());
+
+		return base.FinishedLaunching(app, options);
+	}
+}
+```
