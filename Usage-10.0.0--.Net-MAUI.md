@@ -3,22 +3,6 @@
 - `Plugin.LocalNotification` Available on NuGet: https://www.nuget.org/packages/Plugin.LocalNotification
 - Install Version 10.0.0 above
 
-## Platform Support
-
-| Feature                       | net6.0-ios | net6.0-android |
-| ----------------------------- | ----------- | --------------- |
-| Required SDK                  | >= 10       | >= API 21       |
-| Title                         | ✅          | ✅             |
-| Description                   | ✅          | ✅             |
-| Subtitle                      | ✅          | ✅             |
-| Scheduled                     | ✅          | ✅             |
-| Custom Sounds                 | ✅          | ✅             |
-| Images                        | ✅          | ✅             |
-| Notification Actions          | ✅          | ✅             |
-| Clear Delivered Notifications | ✅          | ✅             |
-| Get Pending Notifications     | ✅          | ✅             |
-| Get Delivered Notifications   | ✅          | ✅             |
-
 # Usage
 
 ### Setup 
