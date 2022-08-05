@@ -79,6 +79,11 @@ LocalNotificationCenter.Current.Show(notification);
 
 ## iOS
 
+https://developer.apple.com/documentation/corelocation/requesting_authorization_for_location_services
+
+> Important
+> You must add the required keys to your app’s Info.plist file. If a required key isn’t present, authorization requests fail immediately.
+
 ### .Net MAUI
 
 ```cs
