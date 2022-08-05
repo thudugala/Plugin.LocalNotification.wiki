@@ -4,22 +4,6 @@
 - Install into your platform-specific projects (iOS/Android), and any .NET Standard 2.0/2.1 projects required for your app.
 - Must Use Xamarin.Forms 4.5.0.356 or above.
 
-## Platform Support
-
-| Feature                       | Xamarin.iOS | Xamarin.Android |
-| ----------------------------- | ----------- | --------------- |
-| Required SDK                  | >= 10       | >= API 19       |
-| Title                         | ✅           | ✅               |
-| Description                   | ✅           | ✅               |
-| Subtitle                      | ✅           | ✅               |
-| Scheduled                     | ✅           | ✅               |
-| Custom Sounds                 | ✅           | ✅               |
-| Images                        | ✅           | ✅               |
-| Notification Actions          | ✅           | ✅               |
-| Clear Delivered Notifications | ✅           | ✅               |
-| Get Pending Notifications     | ✅           | ✅               |
-| Get Delivered Notifications   | ✅           | ✅               |
-
 # Usage
 
 ### Show local notification
