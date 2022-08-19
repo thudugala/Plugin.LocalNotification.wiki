@@ -112,16 +112,16 @@ public partial class AppDelegate : global::Xamarin.Forms.Platform.iOS.FormsAppli
 
             // Ask the user for permission to show notifications on iOS 10.0+ at startup.
             // If not asked at startup, the user will be asked when showing the first notification.
-            LocalNotificationCenter.RequestNotificationPermissionAsync().GetAwaiter().GetResult();
+            LocalNotificationCenter.RequestNotificationPermissionAsync();
 
             LoadApplication(new App());
 
             return base.FinishedLaunching(app, options);
         }
 
-	public override void WillEnterForeground(UIApplication uiApplication)
+	public override async void WillEnterForeground(UIApplication uiApplication)
         {
-            LocalNotificationCenter.RequestNotificationPermissionAsync().GetAwaiter().GetResult();
+            await LocalNotificationCenter.RequestNotificationPermissionAsync();
             base.WillEnterForeground(uiApplication);
         }
 }
