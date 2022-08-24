@@ -121,7 +121,7 @@ public partial class AppDelegate : global::Xamarin.Forms.Platform.iOS.FormsAppli
 
 	public override void WillEnterForeground(UIApplication uiApplication)
         {
-            LocalNotificationCenter.ResetApplicationIconBadgeNumber();
+            LocalNotificationCenter.ResetApplicationIconBadgeNumber(uiApplication);
             base.WillEnterForeground(uiApplication);
         }
 }
