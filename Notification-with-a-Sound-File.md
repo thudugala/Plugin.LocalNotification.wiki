@@ -105,4 +105,18 @@ public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompa
 
 Add the sound file under Resources.
 
+#### .Net MAUI
+
+![image](https://user-images.githubusercontent.com/4112014/212457747-2074aa88-b956-485e-84b1-9d9a36a8fb0f.png)
+
+Also, make sure to Add BundleResource link in csproj
+
+```xml
+  <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
+    <BundleResource Include="Platforms\iOS\Resources\good_things_happen.aiff" Link="Resources\good_things_happen.aiff" />
+  </ItemGroup>
+```
+
+#### Xamarin.Forms
+
 ![image](https://user-images.githubusercontent.com/4112014/182259040-12281bad-ebcf-41ad-8214-f6ad9f8e644d.png)
