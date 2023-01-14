@@ -22,6 +22,11 @@ public static MauiApp CreateMauiApp()
 ### Show local notification
 
 ```csharp
+if (await LocalNotificationCenter.Current.AreNotificationsEnabled() == false)
+{
+    await LocalNotificationCenter.Current.RequestNotificationPermission();
+}
+
 var notification = new NotificationRequest
 {
     NotificationId = 100,
