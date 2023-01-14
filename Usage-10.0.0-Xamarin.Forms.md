@@ -110,16 +110,7 @@ Include the following code in the FinishedLaunching() method of AppDelegate:
 
 ```csharp
 public partial class AppDelegate : global::Xamarin.Forms.Platform.iOS.FormsApplicationDelegate
-{        
-        public override bool FinishedLaunching(UIApplication app, NSDictionary options)
-        {
-            global::Xamarin.Forms.Forms.Init();
-
-            LoadApplication(new App());
-
-            return base.FinishedLaunching(app, options);
-        }
-
+{
 	public override void WillEnterForeground(UIApplication uiApplication)
         {
             LocalNotificationCenter.ResetApplicationIconBadgeNumber(uiApplication);
