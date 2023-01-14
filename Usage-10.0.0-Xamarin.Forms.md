@@ -115,10 +115,6 @@ public partial class AppDelegate : global::Xamarin.Forms.Platform.iOS.FormsAppli
         {
             global::Xamarin.Forms.Forms.Init();
 
-            // Ask the user for permission to show notifications on iOS 10.0+ at startup.
-            // If not asked at startup, the user will be asked when showing the first notification.
-            LocalNotificationCenter.RequestNotificationPermission();
-
             LoadApplication(new App());
 
             return base.FinishedLaunching(app, options);
