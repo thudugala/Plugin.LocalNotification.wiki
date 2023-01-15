@@ -1,7 +1,5 @@
 ### Show local notification
 
-## .Net MAUI
-
 ```csharp
 var notification = new NotificationRequest
 {
@@ -14,21 +12,7 @@ var notification = new NotificationRequest
 LocalNotificationCenter.Current.Show(notification);
 ```
 
-## Xamarin.Forms
-
-```csharp
-var notification = new NotificationRequest
-{
-    NotificationId = 100,
-    Title = "Test",
-    Description = "Test Description",
-    // if not specified, default sound will be played. In Android, this must be set at the channel level. 
-    Sound = Device.RuntimePlatform == Device.Android ?  "<file name without extension>" : "file name with extension", 
-};
-LocalNotificationCenter.Current.Show(notification);
-```
-
-### Android
+## Android
 
 #### .Net MAUI
 
@@ -101,7 +85,7 @@ public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompa
 }
 ```
 
-### iOS
+## iOS
 
 Add the sound file under Resources.
 
@@ -109,7 +93,7 @@ Add the sound file under Resources.
 
 ![image](https://user-images.githubusercontent.com/4112014/212457747-2074aa88-b956-485e-84b1-9d9a36a8fb0f.png)
 
-Also, make sure to Add BundleResource link in csproj
+Also, make sure to add BundleResource link in csproj
 
 ```xml
   <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
