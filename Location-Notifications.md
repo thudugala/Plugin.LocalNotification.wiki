@@ -97,13 +97,13 @@ public static class MauiProgram
 			...
 			.UseLocalNotification(config =>
 			{
-                		config.AddiOS(iOS =>
-                		{
-                    			iOS.SetPermission(new iOSNotificationPermission
-                    			{
-                        			LocationAuthorization = iOSLocationAuthorization.WhenInUse
-                    			});
-                		});
+                		config.SetPermission(new NotificationPermission
+                               {
+                                   IOS =
+                                   {
+                                       LocationAuthorization = iOSLocationAuthorization.WhenInUse
+                                   }
+                               })
             		});
 
         	return builder.Build();
