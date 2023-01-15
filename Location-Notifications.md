@@ -92,6 +92,11 @@ LocalNotificationCenter.Current.Show(notification);
 
 # Setup
 
+Follow platform-specific setup from
+
+https://learn.microsoft.com/en-us/dotnet/maui/platform-integration/device/geolocation?view=net-maui-7.0&tabs=android
+https://learn.microsoft.com/en-us/dotnet/maui/platform-integration/device/geolocation?view=net-maui-7.0&tabs=ios
+
 ## iOS
 
 https://developer.apple.com/documentation/corelocation/requesting_authorization_for_location_services
