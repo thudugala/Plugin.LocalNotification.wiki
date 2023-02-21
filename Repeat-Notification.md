@@ -7,6 +7,8 @@ There are 3 repeat patterns, you can specify one of them by setting `Repeats` in
 
 > if the pattern is TimeInterval you must set `NotifyRepeatInterval` in `NotificationRequest`
 
+> in iOS, not allowed delay and repeat when using TimeInterval
+
 example 
 ```cs
 var notification = new NotificationRequest
