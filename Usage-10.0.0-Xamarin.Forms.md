@@ -74,8 +74,6 @@ The project should [target Android framework 12.0+](https://docs.microsoft.com/e
 
 #### Add the assembly-based permission:
 
-Open the Platforms/Android/MainApplication.cs file and add the following assembly attributes after using directives:
-
 ```CS
 [assembly: UsesPermission(Manifest.Permission.WakeLock)]
 [assembly: UsesPermission(Manifest.Permission.ReceiveBootCompleted)]
@@ -85,9 +83,7 @@ Open the Platforms/Android/MainApplication.cs file and add the following assembl
 [assembly: UsesPermission("android.permission.POST_NOTIFICATIONS")]
 ```
 
-#### Update the Android Manifest:
-
-Open the Platforms/Android/AndroidManifest.xml file and add the following in the manifest node:
+#### Or Update the Android Manifest:
 
 ```XML
 <uses-permission android:name="android.permission.WAKE_LOCK" />
