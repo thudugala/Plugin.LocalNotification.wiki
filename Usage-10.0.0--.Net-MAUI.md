@@ -20,7 +20,7 @@ Open the Platforms/Android/MainApplication.cs file and add the following assembl
 [assembly: UsesPermission("android.permission.POST_NOTIFICATIONS")]
 ```
 
-#### Update the Android Manifest:
+#### Or Update the Android Manifest:
 
 Open the Platforms/Android/AndroidManifest.xml file and add the following in the manifest node:
 
