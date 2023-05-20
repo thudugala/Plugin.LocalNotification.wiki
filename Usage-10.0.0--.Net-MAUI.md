@@ -5,6 +5,34 @@
 
 # Usage
 
+### Android-specific setup
+
+#### Add the assembly-based permission:
+
+Open the Platforms/Android/MainApplication.cs file and add the following assembly attributes after using directives:
+
+```CS
+[assembly: UsesPermission(Manifest.Permission.WakeLock)]
+[assembly: UsesPermission(Manifest.Permission.ReceiveBootCompleted)]
+[assembly: UsesPermission(Manifest.Permission.Vibrate)]
+
+[assembly: UsesPermission("android.permission.SCHEDULE_EXACT_ALARM")]
+[assembly: UsesPermission("android.permission.POST_NOTIFICATIONS")]
+```
+
+#### Update the Android Manifest:
+
+Open the Platforms/Android/AndroidManifest.xml file and add the following in the manifest node:
+
+```XML
+<uses-permission android:name="android.permission.WAKE_LOCK" />
+<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+<uses-permission android:name="android.permission.VIBRATE" />
+
+<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+```
+
 ### Setup 
 ```cs
 public static MauiApp CreateMauiApp()
