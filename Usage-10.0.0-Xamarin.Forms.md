@@ -11,7 +11,7 @@
 ```csharp
 if (await LocalNotificationCenter.Current.AreNotificationsEnabled() == false)
 {
-    await LocalNotificationCenter.Current.RequestNotificationPermission();
+    await Xamarin.Essentials.Permissions.RequestAsync<NotificationPerms>();
 }
 
 var notification = new NotificationRequest
@@ -94,9 +94,20 @@ The project should [target Android framework 12.0+](https://docs.microsoft.com/e
 <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 ```
 
+Create a class called NotificationPerms; this is used when requesting permission to show notification after android version 33
+```cs
+public class NotificationPerms : Xamarin.Essentials.Permissions.BasePlatformPermission
+{
+    public override (string androidPermission, bool isRuntime)[] RequiredPermissions => new List<(string androidPermission, bool isRuntime)>
+    {
+        ("android.permission.POST_NOTIFICATIONS", true),
+    }.ToArray();
+}
+```
+
 #### Setup
 
-To receive the Local Notification tap event.
+To receive the Local Notification, tap event.
 Include the following code in the OnNewIntent() method of MainActivity:
 
 ```csharp
