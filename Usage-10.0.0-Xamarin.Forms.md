@@ -11,7 +11,12 @@
 ```csharp
 if (await LocalNotificationCenter.Current.AreNotificationsEnabled() == false)
 {
-    await Xamarin.Essentials.Permissions.RequestAsync<NotificationPerms>();
+    var status = await Permissions.RequestAsync<NotificationPerms>();
+    if (status != PermissionStatus.Granted)
+    {
+        // Notify user permission was denied
+        return;
+    }
 }
 
 var notification = new NotificationRequest
