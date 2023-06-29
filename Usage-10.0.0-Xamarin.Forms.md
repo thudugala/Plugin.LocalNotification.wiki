@@ -11,6 +11,8 @@
 ```csharp
 if (await LocalNotificationCenter.Current.AreNotificationsEnabled() == false)
 {
+    await LocalNotificationCenter.Current.RequestNotificationPermission();
+
     var status = await Permissions.RequestAsync<NotificationPerms>();
     if (status != PermissionStatus.Granted)
     {
