@@ -127,6 +127,15 @@ public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompa
         	// you can create multiple Notification Channels with different names.
         	LocalNotificationCenter.CreateNotificationChannel();		
 		.....		
+
+                if ((int)Build.VERSION.SdkInt >= 33)
+                {
+                   if (ContextCompat.CheckSelfPermission(this, Manifest.Permission.PostNotifications) != Permission.Granted)
+                   {
+                      ActivityCompat.RequestPermissions(this, new[] { Manifest.Permission.PostNotifications }, 0);
+                   }
+                }
+
 		LoadApplication(new App());
 		.....	
 		LocalNotificationCenter.NotifyNotificationTapped(Intent);
