@@ -12,13 +12,18 @@ In order to make the NotificationTapped event working, you must pass the data fr
         {
             base.OnCreate(savedInstanceState);
 
-            var data = Intent.GetStringExtra(NotificationCenter.ReturnRequest);
+            var actionId = Intent.GetIntExtra(LocalNotificationCenter.ReturnRequestActionId, -1000);
             var mainIntent = new Intent(Application.Context, typeof(MainActivity));
 
             mainIntent.SetFlags(ActivityFlags.SingleTop);
-            if (!string.IsNullOrWhiteSpace(data))
+            if (actionId != -1000)
             {
-                mainIntent.PutExtra((NotificationCenter.ReturnRequest, data);
+                var data = Intent.GetStringExtra(LocalNotificationCenter.ReturnRequest);
+                mainIntent.PutExtra(LocalNotificationCenter.ReturnRequestActionId, actionId);
+                if (!string.IsNullOrEmpty(data))
+                {
+                    mainIntent.PutExtra(LocalNotificationCenter.ReturnRequest, data);
+                }
             }
 
             StartActivity(mainIntent);
