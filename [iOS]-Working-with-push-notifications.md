@@ -26,7 +26,6 @@ public class CustomUserNotificationCenterDelegate : UserNotificationCenterDelega
         // if the Notification is type Plugin.LocalNotification.NotificationRequest
         // Call the base method else, handle it by yourself.
         var notificationRequest = TryGetDefaultIOsNotificationService().GetRequest(notification?.Request.Content);
-
         if (notificationRequest != null)
         {
             base.WillPresentNotification(center, notification, completionHandler);
