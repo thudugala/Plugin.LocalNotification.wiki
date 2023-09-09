@@ -12,24 +12,6 @@ var notification = new NotificationRequest
 LocalNotificationCenter.Current.Show(notification);
 ```
 
-## Android
-
-#### .Net MAUI
-
-Add the sound file under Platforms\Android\Resources\raw (create the raw folder if does not exist)
-
-![image](https://user-images.githubusercontent.com/4112014/182258442-855875eb-5b1a-464c-a193-61c6610b9c67.png)
-
-#### Xamarin.Forms
-
-Add the sound file under Resources\raw (create the raw folder if does not exist)
-
-![image](https://user-images.githubusercontent.com/4112014/182258673-62071179-8760-47ba-bcd3-430369ca581b.png)
-
-> When Android >= 26, Sound must be set in Channel level. (After Version 4.0.0).
-
-Create different Notification Channels with different names if you want to play different sound files.
-
 #### .Net MAUI
 
 ```cs
@@ -84,6 +66,29 @@ public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompa
 	}
 }
 ```
+
+## Android
+
+1. Have to respect Android naming convention (everything in lowercase letters)
+1. Must be 128kps (320kps didn't played)
+
+#### .Net MAUI
+
+Add the sound file under Platforms\Android\Resources\raw (create the raw folder if does not exist)
+
+![image](https://user-images.githubusercontent.com/4112014/182258442-855875eb-5b1a-464c-a193-61c6610b9c67.png)
+
+#### Xamarin.Forms
+
+Add the sound file under Resources\raw (create the raw folder if does not exist)
+
+![image](https://user-images.githubusercontent.com/4112014/182258673-62071179-8760-47ba-bcd3-430369ca581b.png)
+
+> When Android >= 26, Sound must be set in Channel level. (After Version 4.0.0).
+
+Create different Notification Channels with different names if you want to play different sound files.
+
+
 
 ## iOS
 
