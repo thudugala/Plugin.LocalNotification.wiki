@@ -70,7 +70,7 @@ public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompa
 ## Android
 
 1. Have to respect Android naming convention (everything in lowercase letters)
-1. Must be 128kps (320kps didn't played)
+1. Must be 128kps (320kps does not work)
 
 #### .Net MAUI
 
