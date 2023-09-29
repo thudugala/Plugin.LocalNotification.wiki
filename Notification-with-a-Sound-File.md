@@ -6,7 +6,7 @@ var notification = new NotificationRequest
     NotificationId = 100,
     Title = "Test",
     Description = "Test Description",
-    //If not specified, the default sound will be played. In Android, this must be set at the channel level for new versions of andoird. 
+    //If not specified, the default sound will be played. In Android, this must be set at the channel level for new versions of Android. 
     Sound = DeviceInfo.Platform == DevicePlatform.Android ?  "<file name without extension>" : "file name with extension", 
 };
 LocalNotificationCenter.Current.Show(notification);
