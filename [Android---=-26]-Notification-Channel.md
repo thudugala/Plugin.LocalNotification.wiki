@@ -81,9 +81,12 @@ var notification = new NotificationRequest
 {
     NotificationId = 100,
     Title = "Test",
-    Description = "Test Description"    
+    Description = "Test Description"  
+    Android =
+    {
+        ChannelId = "my_channel_01"
+    }
 };
-notification.Android.ChannelId = "my_channel_01";
 LocalNotificationCenter.Current.Show(notification);
 ```
 
