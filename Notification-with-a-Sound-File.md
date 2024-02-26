@@ -71,6 +71,7 @@ public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompa
 
 1. Have to respect Android naming convention (everything in lowercase letters)
 1. Must be 128kps (320kps does not work)
+1. BuildAction must be set to AndroidResource
 
 #### .Net MAUI
 
