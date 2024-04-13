@@ -72,10 +72,14 @@ public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompa
 1. Have to respect Android naming convention (everything in lowercase letters)
 1. Must be 128kps (320kps does not work)
 1. BuildAction must be set to AndroidResource
+1. Supported formats are mainly: mp3, m4a, wav, ogg based on [doc](https://developer.android.com/media/platform/supported-formats)
+1. Sound has to be smaller than 30s
+1. The Best sound format is WAV; it is supported by both platforms
 
 #### .Net MAUI
 
-Add the sound file under Platforms\Android\Resources\raw (create the raw folder if does not exist)
+1. Add the sound file under Platforms\Android\Resources\raw (create the raw folder if it does not exist)
+1. The sound has to be in platform specific raw folder. If it is put into global Resources/Raw, it would be stored not as a resource but as an asset. And it is not possible to get the path to asses, only to the resource.
 
 ![image](https://user-images.githubusercontent.com/4112014/182258442-855875eb-5b1a-464c-a193-61c6610b9c67.png)
 
@@ -94,6 +98,9 @@ Create different Notification Channels with different names if you want to play 
 ## iOS
 
 Add the sound file under Resources.
+
+1. Supported formats are: aiff, wav, caf based on [doc](https://developer.apple.com/documentation/usernotifications/unnotificationsound)
+1. The Best sound format is WAV, it is supported by both platforms
 
 #### .Net MAUI
 
