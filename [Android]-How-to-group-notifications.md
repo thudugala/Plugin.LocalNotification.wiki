@@ -1,6 +1,6 @@
 _From Version 5.0.1 and above_
 
-You can group notifications by setting NotificationRequest.Android.Group and NotificationRequest.Android.IsGroupSummary
+You can group notifications by setting NotificationRequest.Group and NotificationRequest.Android.IsGroupSummary
 
 First, you must create the Summary notification 
 
