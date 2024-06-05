@@ -10,9 +10,9 @@ var notification = new NotificationRequest
     NotificationId = 100,
     Title = "Summary",
     Description = "Summary Description",
+    Group = "example.GROUP_01",
     Android =
-    {
-        Group = "example.GROUP_01",
+    {       
         IsGroupSummary = true
     }
 };
@@ -27,10 +27,7 @@ var notification = new NotificationRequest
     NotificationId = 200,
     Title = "Child 1",
     Description = "Child 1 Description",
-    Android =
-    {
-        Group = "example.GROUP_01"
-    }
+    Group = "example.GROUP_01" 
 };
 LocalNotificationCenter.Current.Show(notification);
 
@@ -39,10 +36,7 @@ var notification = new NotificationRequest
     NotificationId = 300,
     Title = "Child 2",
     Description = "Child 2 Description",
-    Android =
-    {
-        Group = "example.GROUP_01"
-    }
+    Group = "example.GROUP_01"   
 };
 LocalNotificationCenter.Current.Show(notification);
 ```
