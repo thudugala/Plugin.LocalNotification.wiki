@@ -49,6 +49,6 @@ You can only set the vibration pattern before the channel is created.
 Add below code to .csproj and excludes the library from being trimmed
 ```XML
 <ItemGroup>
-   	<TrimmerRootAssembly Include="Plugin.LocalNotification"/>
+    <TrimmerRootAssembly Include="Plugin.LocalNotification" RootMode="library"/>
 </ItemGroup>
 ```
