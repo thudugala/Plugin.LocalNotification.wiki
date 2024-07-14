@@ -100,6 +100,8 @@ https://learn.microsoft.com/en-us/dotnet/maui/platform-integration/device/geoloc
 ## iOS
 
 https://developer.apple.com/documentation/corelocation/requesting_authorization_for_location_services
+https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests
 
 > Important
-> You must add the required keys to your app’s Info.plist file. If a required key isn’t present, authorization requests fail immediately.
+> You must add the required keys to your app’s Info.plist file. If a needed key isn’t present, authorization requests fail immediately.
+> You must add NSPrivacyCollectedDataTypePreciseLocation or NSPrivacyCollectedDataTypeCoarseLocation to your PrivacyInfo.xcprivacy file 
