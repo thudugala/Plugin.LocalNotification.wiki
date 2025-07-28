@@ -194,11 +194,9 @@ var notification = new NotificationRequest
     Sound = "notification_sound.wav",  // Include file extension for iOS
     iOS = 
     {
-        ForegroundPresentationOptions = 
-        {
-            Sound = true,
-            Alert = true
-        }
+        // Configure how the notification appears when the app is in foreground
+        HideForegroundAlert = false, // Show alert when app is in foreground
+        PlayForegroundSound = true   // Play sound when app is in foreground
     }
 };
 ```
