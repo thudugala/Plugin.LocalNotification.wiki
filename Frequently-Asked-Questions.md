@@ -1,54 +1,94 @@
-#### Scheduled Local Notifications are not shown for short periods
+# Frequently Asked Questions
 
-When setting the repeat interval for very short periods, please make sure switch Battery Optimizations and Power usage Optimizations 
-[#251](https://github.com/thudugala/Plugin.LocalNotification/issues/251)
+## Android-Specific Issues
 
-#### [Android] Scheduled Local Notifications are not shown on time
- It is by design. [#37](https://github.com/thudugala/Plugin.LocalNotification/issues/37)
+### Scheduled Notifications
 
-#### Cannot access ListenableFuture
+**Q: Scheduled notifications aren't showing up for short intervals**
+A: This is often related to battery optimization settings. Ensure that:
+1. Battery Optimization is disabled for your app
+2. Power usage optimizations are properly configured
+   [See Issue #251](https://github.com/thudugala/Plugin.LocalNotification/issues/251)
 
-Please look at [#27](https://github.com/thudugala/Plugin.LocalNotification/issues/27). Issue is fixed in VS 16.2.1 (Xamarin.Android 9.4.1.0)
+**Q: Scheduled notifications aren't showing exactly on time**
+A: This is by design in Android. The system may slightly delay notifications to optimize battery life.
+[See Issue #37](https://github.com/thudugala/Plugin.LocalNotification/issues/37)
 
-#### Enabling D8 causes Build to fail.
-It's a Xamarin.Android Bug
-https://github.com/xamarin/AndroidSupportComponents/issues/168
+### Build and Configuration Issues
 
-#### Could not install package 'Plugin.LocalNotification'. You are trying to install this package into a project that targets '.NETPortable,Version=v4.5,Profile=Profile111'
+**Q: No platform plugin found error**
+A: Ensure that:
+1. The NuGet package is installed in your app project
+2. Android Target Framework is set to Android 12+
 
-Only support .Net Standard 2, does not support Xamarin PCL. 
+**Q: Error CS0117: 'NotificationCenter' does not contain 'NotifyNotificationTapped'**
+A: Update your Android Target Framework to Android 12+
 
-#### No alert sound or ring when the notification appears
+**Q: Vibration pattern isn't working**
+A: Vibration patterns must be set before creating the notification channel. You cannot modify them after channel creation.
 
-Check your device settings like 'Vibration intensity' and 'Notification volume'. 
-In iOS, the sound is only played when the app is not in the foreground.
+### Release Mode Issues
 
-#### What happens when notification Id is same for 2 notifications shown at the same time?
-
-Your second notification with the same notification id will replace the first one. Use different number ranges if you want to see 2 notifications at the same time. Prefix notification id.
-
-#### Do I need to cancel notifications?
-
-No. 
-But in Android, if you set the `NotificationRequest.Android.AutoCancel` to `false` then you have to cancel it manually. 
-
-#### [Plugin.LocalNotification] No platform plugin found. Did you install the nuget package in your app project as well?
-
-Set Android Target Framework to Android 12+
-
-### Error CS0117: 'NotificationCenter' does not contain a definition for 'NotifyNotificationTapped' (CS0117)
-
-Set Android Target Framework to Android 12+,
-
-#### Vibration pattern is ignored in Android
-
-You can only set the vibration pattern before the channel is created.
-
-#### Not working in release mode in .Net Maui
-
-Add below code to .csproj and excludes the library from being trimmed
-```XML
+**Q: App not working in release mode in .NET MAUI**
+A: Add this to your .csproj file to prevent the library from being trimmed:
+```xml
 <ItemGroup>
     <TrimmerRootAssembly Include="Plugin.LocalNotification" RootMode="library"/>
 </ItemGroup>
 ```
+
+## iOS-Specific Issues
+
+**Q: No sound playing with notifications**
+A: Check the following:
+1. Device's notification volume settings
+2. Vibration intensity settings
+3. Note: On iOS, notification sounds only play when the app is not in the foreground
+
+## General Questions
+
+**Q: Do notifications need to be manually cancelled?**
+A: Generally no, but there are exceptions:
+- On Android, if `NotificationRequest.Android.AutoCancel` is set to `false`, you must cancel manually
+- You may want to cancel scheduled notifications that are no longer relevant
+
+**Q: What happens with duplicate notification IDs?**
+A: If two notifications use the same ID:
+1. The newer notification replaces the older one
+2. To show multiple notifications simultaneously, use different ID ranges
+3. Consider using a prefix system for different notification types
+
+**Q: Package installation fails with .NET Portable error**
+A: The plugin only supports:
+- .NET Standard 2.0/2.1
+- .NET MAUI
+- Xamarin.Forms (support ended May 1, 2024)
+It does not support Xamarin PCL projects.
+
+## Legacy Issues (Xamarin.Forms)
+
+**Q: ListenableFuture access error**
+A: This was resolved in Visual Studio 16.2.1 (Xamarin.Android 9.4.1.0)
+[See Issue #27](https://github.com/thudugala/Plugin.LocalNotification/issues/27)
+
+**Q: D8 build failure**
+A: This was a Xamarin.Android bug.
+[See Android Support Components Issue #168](https://github.com/xamarin/AndroidSupportComponents/issues/168)
+
+## Best Practices
+
+1. Always check notification permissions before showing notifications
+2. Use unique notification IDs for different notification types
+3. Consider battery optimization impacts when scheduling notifications
+4. Test notifications in both foreground and background states
+5. Implement proper error handling for notification operations
+
+## Need More Help?
+
+If your issue isn't covered here:
+1. Check the [GitHub Issues](https://github.com/thudugala/Plugin.LocalNotification/issues)
+2. Create a new issue with:
+   - Detailed description of the problem
+   - Steps to reproduce
+   - Platform and version information
+   - Code samples if applicable

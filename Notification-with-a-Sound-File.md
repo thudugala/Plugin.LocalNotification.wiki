@@ -1,42 +1,62 @@
-### Show local notification
+# Custom Notification Sounds Guide
+
+## Overview
+Add custom sounds to your notifications to make them more distinctive and engaging. This guide covers how to implement custom notification sounds for both Android and iOS platforms.
+
+## Implementation
+
+### 1. Basic Notification with Sound
 
 ```csharp
 var notification = new NotificationRequest
 {
     NotificationId = 100,
-    Title = "Test",
-    Description = "Test Description",
-    //If not specified, the default sound will be played. In Android, this must be set at the channel level for new versions of Android. 
-    Sound = DeviceInfo.Platform == DevicePlatform.Android ?  "<file name without extension>" : "file name with extension", 
+    Title = "Notification with Sound",
+    Description = "This notification will play a custom sound",
+    Sound = DeviceInfo.Platform == DevicePlatform.Android 
+        ? "notification_sound"  // Android: filename without extension
+        : "notification_sound.wav"  // iOS: filename with extension
 };
-LocalNotificationCenter.Current.Show(notification);
+await LocalNotificationCenter.Current.Show(notification);
 ```
 
-#### .Net MAUI
+### 2. .NET MAUI Configuration
 
-```cs
+```csharp
 public static class MauiProgram
 {
-	public static MauiApp CreateMauiApp()
-	{
-		var builder = MauiApp.CreateBuilder();
-		builder
-			.UseMauiApp<App>()
-			....
-			.UseLocalNotification(config =>
-			{
-                                config.AddAndroid(android =>
-				{
-					android.AddChannel(new NotificationChannelRequest
-					{
-						Sound = "good_things_happen"
-					});
-				});
-			});
-               return builder.Build();
-	}
+    public static MauiApp CreateMauiApp()
+    {
+        var builder = MauiApp.CreateBuilder();
+        builder
+            .UseMauiApp<App>()
+            .UseLocalNotification(config =>
+            {
+                config.AddAndroid(android =>
+                {
+                    // Channel with custom sound
+                    android.AddChannel(new NotificationChannelRequest
+                    {
+                        Id = "notifications_with_sound",
+                        Name = "Notifications with Sound",
+                        Description = "Notifications that play custom sounds",
+                        Sound = "custom_notification_sound",
+                        ImportanceLevel = NotificationImportance.High
+                    });
+
+                    // Channel without sound
+                    android.AddChannel(new NotificationChannelRequest
+                    {
+                        Id = "silent_notifications",
+                        Name = "Silent Notifications",
+                        Description = "Notifications without sound",
+                        EnableSound = false
+                    });
+                });
+            });
+        return builder.Build();
+    }
 }
-```
 
 #### Xamarin.Forms
 
@@ -67,53 +87,158 @@ public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompa
 }
 ```
 
-## Android
+## Platform-Specific Setup
 
-1. Have to respect Android naming convention (everything in lowercase letters)
-1. Must be 128kps (320kps does not work)
-1. BuildAction must be set to AndroidResource
-1. Supported formats are mainly: mp3, m4a, wav, ogg based on [doc](https://developer.android.com/media/platform/supported-formats)
-1. Sound has to be smaller than 30s
-1. The Best sound format is WAV; it is supported by both platforms
+### Android Configuration
 
-#### .Net MAUI
+#### Sound File Requirements
+1. **File Naming**
+   - Use lowercase letters only
+   - No spaces or special characters
+   - Example: `notification_sound.wav`
 
-1. Add the sound file under Platforms\Android\Resources\raw (create the raw folder if it does not exist)
-1. The sound has to be in platform specific raw folder. If it is put into global Resources/Raw, it would be stored not as a resource but as an asset. And it is not possible to get the path to asses, only to the resource.
+2. **Technical Requirements**
+   - Audio bitrate: 128kbps (320kbps is not supported)
+   - Duration: Maximum 30 seconds
+   - Build Action: Must be set to `AndroidResource`
 
-![image](https://user-images.githubusercontent.com/4112014/182258442-855875eb-5b1a-464c-a193-61c6610b9c67.png)
+3. **Supported Formats**
+   - WAV (recommended for cross-platform compatibility)
+   - MP3
+   - OGG
+   - M4A
+   [See Android documentation](https://developer.android.com/media/platform/supported-formats)
 
-#### Xamarin.Forms
+#### File Location
 
-Add the sound file under Resources\raw (create the raw folder if does not exist)
+##### For .NET MAUI
+1. Create the `raw` folder:
+   - Path: `Platforms/Android/Resources/raw/`
+   - Example: `Platforms/Android/Resources/raw/notification_sound.wav`
 
-![image](https://user-images.githubusercontent.com/4112014/182258673-62071179-8760-47ba-bcd3-430369ca581b.png)
-
-> When Android >= 26, Sound must be set in Channel level. (After Version 4.0.0).
-
-Create different Notification Channels with different names if you want to play different sound files.
-
-
-
-## iOS
-
-Add the sound file under Resources.
-
-1. Supported formats are: aiff, wav, caf based on [doc](https://developer.apple.com/documentation/usernotifications/unnotificationsound)
-1. The Best sound format is WAV, it is supported by both platforms
-
-#### .Net MAUI
-
-![image](https://user-images.githubusercontent.com/4112014/212457747-2074aa88-b956-485e-84b1-9d9a36a8fb0f.png)
-
-Also, make sure to add BundleResource link in csproj
-
-```xml
-  <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
-    <BundleResource Include="Platforms\iOS\Resources\good_things_happen.aiff" Link="Resources\good_things_happen.aiff" />
-  </ItemGroup>
+```plaintext
+YourApp/
+├── Platforms/
+│   └── Android/
+│       └── Resources/
+│           └── raw/
+│               ├── notification_sound.wav
+│               └── alert_sound.wav
 ```
 
-#### Xamarin.Forms
+> ⚠️ Important: Do not place sound files in the global Resources/Raw folder as they will be stored as assets, making them inaccessible to the notification system.
 
-![image](https://user-images.githubusercontent.com/4112014/182259040-12281bad-ebcf-41ad-8214-f6ad9f8e644d.png)
+##### For Xamarin.Forms
+- Place sound files in `Resources/raw/` folder
+- Create the folder if it doesn't exist
+
+#### Channel Configuration
+For Android 8.0 (API 26) and above:
+- Sounds must be configured at the channel level
+- Create separate channels for different sound configurations
+
+```csharp
+android.AddChannel(new NotificationChannelRequest
+{
+    Id = "alerts_channel",
+    Name = "Alerts",
+    Description = "Important notifications with custom sound",
+    Sound = "notification_sound",  // File name without extension
+    Importance = NotificationImportance.High,
+    EnableVibration = true
+});
+```
+
+### iOS Configuration
+
+#### Sound File Requirements
+1. **Supported Formats**
+   - WAV (recommended for cross-platform compatibility)
+   - AIFF
+   - CAF
+   [See Apple documentation](https://developer.apple.com/documentation/usernotifications/unnotificationsound)
+
+2. **File Location**
+   - Add sound files to the Resources folder
+
+#### .NET MAUI Setup
+
+1. **File Structure**
+```plaintext
+YourApp/
+├── Platforms/
+│   └── iOS/
+│       └── Resources/
+│           ├── notification_sound.wav
+│           └── alert_sound.aiff
+```
+
+2. **Project Configuration**
+Add to your `.csproj` file:
+```xml
+<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
+    <BundleResource Include="Platforms\iOS\Resources\notification_sound.wav" 
+                    Link="Resources\notification_sound.wav" />
+</ItemGroup>
+```
+
+#### Using Custom Sounds
+
+```csharp
+// iOS-specific notification with custom sound
+var notification = new NotificationRequest
+{
+    NotificationId = 100,
+    Title = "Important Alert",
+    Description = "This will play a custom sound",
+    Sound = "notification_sound.wav",  // Include file extension for iOS
+    iOS = 
+    {
+        ForegroundPresentationOptions = 
+        {
+            Sound = true,
+            Alert = true
+        }
+    }
+};
+```
+
+## Best Practices
+
+1. **Cross-Platform Compatibility**
+   - Use WAV format for best compatibility
+   - Keep file sizes small
+   - Test on both platforms
+
+2. **Sound Selection**
+   - Use appropriate sounds for notification type
+   - Keep sounds brief and professional
+   - Consider accessibility implications
+
+3. **Performance**
+   - Optimize sound file sizes
+   - Cache sound resources appropriately
+   - Test memory usage with multiple notifications
+
+4. **User Experience**
+   - Respect system sound settings
+   - Provide silent options
+   - Consider time of day for notifications
+
+## Troubleshooting
+
+1. **Sound Not Playing**
+   - Verify file exists in correct location
+   - Check file name matches exactly
+   - Confirm build action is correct
+   - Verify channel settings (Android)
+
+2. **Build Issues**
+   - Check file is included in build
+   - Verify bundle resource configuration
+   - Clean and rebuild solution
+
+3. **Runtime Issues**
+   - Check device sound settings
+   - Verify app permissions
+   - Test with different sound files
