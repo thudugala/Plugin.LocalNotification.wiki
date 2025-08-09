@@ -37,6 +37,21 @@ A: Add this to your .csproj file to prevent the library from being trimmed:
 </ItemGroup>
 ```
 
+**Q: Compilation failure: androidx.collection.ArraySetKt is defined multiple times
+A: The error is due to duplicate class definitions in two AndroidX libraries
+
+Type androidx.collection.ArrayMapKt is defined multiple times:
+
+collection-jvm.jar
+collection-ktx.jar
+
+Solution:
+```xml
+<ItemGroup>
+    <PackageReference Include="Xamarin.AndroidX.Fragment.Ktx" Version="1.8.6.2" />
+</ItemGroup>
+```
+
 ## iOS-Specific Issues
 
 **Q: No sound playing with notifications**
