@@ -57,6 +57,7 @@ public static class MauiProgram
         return builder.Build();
     }
 }
+```
 
 #### Xamarin.Forms
 
@@ -115,6 +116,16 @@ public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompa
 1. Create the `raw` folder:
    - Path: `Platforms/Android/Resources/raw/`
    - Example: `Platforms/Android/Resources/raw/notification_sound.wav`
+
+2. **Project Configuration**
+Add to your `.csproj` file:
+```xml
+<ItemGroup Condition="$(TargetFramework.Contains('-android'))">
+  <None Remove="Platforms\Android\Resources\values\raw\good_things_happen.mp3" />
+  <AndroidResource Include="Platforms\Android\Resources\values\raw\good_things_happen.mp3" />
+</ItemGroup>
+```
+
 
 ```plaintext
 YourApp/
