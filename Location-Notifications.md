@@ -21,17 +21,17 @@ Location-based notifications (Geofencing) allow your app to trigger notification
 ```xml
 <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+<uses-feature android:name="android.hardware.location" android:required="false" />
+<uses-feature android:name="android.hardware.location.gps" android:required="false" />
+<uses-feature android:name="android.hardware.location.network" android:required="false" />
+```
+If your application is targeting Android 10 - Q (API Level 29 or higher) and is requesting LocationAlways, you must also add this permission request:
+
+```XML
 <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
 ```
 
 2. For Android 10+ (API level 29+), add in `MainActivity.cs`:
-```csharp
-public override void OnRequestPermissionsResult(int requestCode, string[] permissions, Permission[] grantResults)
-{
-    Platform.OnRequestPermissionsResult(requestCode, permissions, grantResults);
-    base.OnRequestPermissionsResult(requestCode, permissions, grantResults);
-}
-```
 
 #### iOS Setup
 
@@ -80,7 +80,7 @@ public async Task RequestLocationPermissions()
         }
 
         // Request location permissions
-        var status = await Permissions.RequestAsync<Permissions.LocationAlways>();
+        var status = await Permissions.RequestAsync<Permissions.LocationWhenInUse>();
         if (status != PermissionStatus.Granted)
         {
             // Handle permission denial
@@ -97,7 +97,7 @@ public async Task RequestLocationPermissions()
 
 ### 1. Basic Entry Notification
 
-Triggers when user enters the specified area:
+Triggers when the user enters the specified area:
 
 ```csharp
 var entryNotification = new NotificationRequest
@@ -228,14 +228,14 @@ public async Task SafeCreateGeofence(Location location)
 
 ### Android
 - Background location requires explicit user permission
-- Battery optimization may affect monitoring
+- Battery optimisation may affect monitoring
 - Location accuracy depends on device settings
 - Consider implementing retry logic
 
 ### iOS
-- Requires appropriate authorization level
+- Requires appropriate authorisation level
 - Background app refresh affects monitoring
-- More consistent behavior than Android
+- More consistent behaviour than Android
 - Consider power usage implications
 
 ## Troubleshooting
@@ -245,8 +245,8 @@ public async Task SafeCreateGeofence(Location location)
 1. **Notifications not triggering**
    - Verify location permissions
    - Check location services status
-   - Confirm geofence radius is appropriate
-   - Review battery optimization settings
+   - Confirm the geofence radius is appropriate
+   - Review battery optimisation settings
 
 2. **Delayed notifications**
    - Check background refresh settings
@@ -255,7 +255,7 @@ public async Task SafeCreateGeofence(Location location)
    - Consider system power mode
 
 3. **Battery drain**
-   - Optimize geofence radius
+   - Optimise geofence radius
    - Limit number of active geofences
    - Use appropriate monitoring intervals
    - Consider implementing batching
@@ -265,13 +265,13 @@ public async Task SafeCreateGeofence(Location location)
 ### 1. User Privacy
 - Clearly explain location usage
 - Provide easy opt-out options
-- Minimize data collection
+- Minimise data collection
 - Follow privacy regulations
 
 ### 2. Security Considerations
 - Secure location data storage
 - Implement proper error handling
-- Use appropriate authorization levels
+- Use appropriate authorisation levels
 - Regular security audits
 
 ## Additional Resources
