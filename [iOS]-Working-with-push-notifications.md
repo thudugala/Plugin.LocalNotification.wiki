@@ -1,8 +1,11 @@
 When using push notifications and wanting to support different actions in the app when the user taps various push notifications.
 
-You need to inherit and create a class from Plugin.LocalNotification.Platforms.UserNotificationCenterDelegate under iOS platform folder or project
+You need to inherit and create a class from `Plugin.LocalNotification.Platforms.UserNotificationCenterDelegate` under iOS platform folder or project
 
 ```cs
+using Plugin.LocalNotification;
+using Plugin.LocalNotification.Platforms;
+
 public class CustomUserNotificationCenterDelegate : UserNotificationCenterDelegate
 {
     public override void DidReceiveNotificationResponse(UNUserNotificationCenter center,
@@ -50,9 +53,11 @@ public class CustomUserNotificationCenterDelegate : UserNotificationCenterDelega
 
 Then pass this to the plugin when you call SetCustomUserNotificationCenterDelegate method
 
-### .Net Maui
+### .NET MAUI
 
 ```cs
+using Plugin.LocalNotification;
+
 public static MauiApp CreateMauiApp()
 {
 	var builder = MauiApp.CreateBuilder();

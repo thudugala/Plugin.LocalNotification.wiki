@@ -1,6 +1,9 @@
-You can change the notification icon by setting NotificationRequest.Android.IconSmallName
+You can change the notification icon by setting `NotificationRequest.Android.IconSmallName`
 
 ```cs
+using Plugin.LocalNotification;
+using Plugin.LocalNotification.Core.Models;
+
 var notification = new NotificationRequest
 {
     NotificationId = 100,

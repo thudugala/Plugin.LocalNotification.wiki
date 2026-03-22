@@ -35,17 +35,17 @@ public static class MauiProgram
                 config.AddAndroid(android =>
                 {
                     // Channel with custom sound
-                    android.AddChannel(new NotificationChannelRequest
+                    android.AddChannel(new AndroidNotificationChannelRequest
                     {
                         Id = "notifications_with_sound",
                         Name = "Notifications with Sound",
                         Description = "Notifications that play custom sounds",
                         Sound = "custom_notification_sound",
-                        ImportanceLevel = NotificationImportance.High
+                        Importance = AndroidImportance.High
                     });
 
                     // Channel without sound
-                    android.AddChannel(new NotificationChannelRequest
+                    android.AddChannel(new AndroidNotificationChannelRequest
                     {
                         Id = "silent_notifications",
                         Name = "Silent Notifications",
@@ -70,7 +70,7 @@ public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompa
                 // Must create a Notification Channel when API >= 26
                 // you can create multiple Notification Channels with different names.
                 LocalNotificationCenter.CreateNotificationChannel(
-                        new Plugin.LocalNotification.Platform.Droid.NotificationChannelRequest
+                        new Plugin.LocalNotification.Platform.Droid.AndroidNotificationChannelRequest
                         {
                                 Sound = Resource.Raw.<file name without extension>.ToString()
                         });
@@ -149,13 +149,13 @@ For Android 8.0 (API 26) and above:
 - Create separate channels for different sound configurations
 
 ```csharp
-android.AddChannel(new NotificationChannelRequest
+android.AddChannel(new AndroidNotificationChannelRequest
 {
     Id = "alerts_channel",
     Name = "Alerts",
     Description = "Important notifications with custom sound",
     Sound = "notification_sound",  // File name without extension
-    Importance = NotificationImportance.High,
+    Importance = AndroidImportance.High,
     EnableVibration = true
 });
 ```
@@ -203,7 +203,7 @@ var notification = new NotificationRequest
     Title = "Important Alert",
     Description = "This will play a custom sound",
     Sound = "notification_sound.wav",  // Include file extension for iOS
-    iOS = 
+    Apple = 
     {
         // Configure how the notification appears when the app is in foreground
         HideForegroundAlert = false, // Show alert when app is in foreground

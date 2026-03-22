@@ -1,29 +1,33 @@
 # Plugin.LocalNotification
 
-A comprehensive local notification plugin for .NET MAUI and Xamarin.Forms applications.
+A comprehensive local notification plugin for .NET MAUI applications.
 
 ## Overview
 
-This plugin provides a simple and flexible way to implement local notifications in your .NET MAUI and Xamarin.Forms applications. It supports both Android and iOS platforms with features like scheduled notifications, custom sounds, notification actions, and more.
+This plugin provides a simple and flexible way to implement local notifications in your .NET MAUI applications. It supports Android, iOS, MacCatalyst, and Windows platforms with features like scheduled notifications, custom sounds, notification actions, geofencing, and more.
 
 ## Installation
 
-- Available on NuGet: [Plugin.LocalNotification](https://www.nuget.org/packages/Plugin.LocalNotification)
+The plugin is split into three NuGet packages:
+
+- **[Plugin.LocalNotification](https://www.nuget.org/packages/Plugin.LocalNotification)** — Main notification service (required)
+- **[Plugin.LocalNotification.Core](https://www.nuget.org/packages/Plugin.LocalNotification.Core)** — Core types and interfaces (automatically referenced by the main package)
+- **[Plugin.LocalNotification.Geofence](https://www.nuget.org/packages/Plugin.LocalNotification.Geofence)** — Optional geofence/location-based notification support (install separately if needed)
 
 ### For .NET MAUI Applications
-- Install Version 10.0.0 or above
-- Add the package to your project
+- Requires .NET 10
+- Install `Plugin.LocalNotification` into your project
+- Optionally install `Plugin.LocalNotification.Geofence` for location-based notifications
 
 ### For Xamarin.Forms Applications (Support ended on May 1, 2024)
+- Install Version 11.0.0 or below
 - Install into your platform-specific projects (iOS/Android)
 - Install into any .NET Standard 2.0/2.1 projects required for your app
-- Must use Xamarin.Forms 4.5.0.356 or above
 
 ## Features Matrix
 
-| Feature                       | iOS | Android |
+| Feature                       | iOS (≥ 15) | Android (≥ API 21) |
 | ---------------------------- | --- | ------- |
-| Required SDK                 | ≥ 10 | ≥ API 19 |
 | Title                        | ✅ | ✅ |
 | Description                  | ✅ | ✅ |
 | Subtitle                     | ✅ | ✅ |
@@ -34,7 +38,7 @@ This plugin provides a simple and flexible way to implement local notifications 
 | Clear Delivered Notifications | ✅ | ✅ |
 | Get Pending Notifications   | ✅ | ✅ |
 | Get Delivered Notifications | ✅ | ✅ |
-| Location-Based Notifications | ✅ | ✅ |
+| Location-Based Notifications (Geofence) | ✅ | ✅ |
 | Notification Groups         | ✅ | ✅ |
 
 ## Documentation
@@ -47,12 +51,12 @@ This plugin provides a simple and flexible way to implement local notifications 
 - [Scheduled Notifications](./3.-Scheduled-Android-notifications)
 - [Repeat Notifications](./4.-Repeat-Notification)
 - [Notification Actions](./5.-Notification-with-Action)
-- [Location-Based Notifications](./Location-Notifications)
+- [Location-Based Notifications (Geofence)](./Location-Notifications)
 - [Custom Sound](./Notification-with-a-Sound-File)
 
 ### Platform-Specific Guides
 - [Android Notification Channels](./[Android---=-26]-Notification-Channel)
-- [Android Notification Icon](./[Android]-How-to-change-notification-icon)
+- [Android Notification Icon](./[Android]-Icon-customisation)
 - [Android Notification Groups](./[Android]-How-to-group-notifications)
 - [iOS Push Notifications](./[iOS]-Working-with-push-notifications)
 

@@ -2,7 +2,21 @@
 
 ## Overview
 
-Location-based notifications (Geofencing) allow your app to trigger notifications when users enter or exit specified geographic areas. Available from Version 10.0.1 and above.
+Location-based notifications (Geofencing) allow your app to trigger notifications when users enter or exit specified geographic areas.
+
+## Requirements
+
+- Install the **`Plugin.LocalNotification.Geofence`** NuGet package in addition to `Plugin.LocalNotification`
+- Call `.UseLocalNotificationGeofence()` in your `MauiProgram.cs` after `.UseLocalNotification()`
+
+```csharp
+using Plugin.LocalNotification;
+using Plugin.LocalNotification.Geofence;
+
+builder
+    .UseLocalNotification()
+    .UseLocalNotificationGeofence(); // Required for geofence support
+```
 
 ## Features
 - Enter/Exit triggers
@@ -62,6 +76,10 @@ If your application is targeting Android 10 - Q (API Level 29 or higher) and is 
 Request necessary permissions at runtime:
 
 ```csharp
+using Plugin.LocalNotification;
+using Plugin.LocalNotification.Core.Models;
+using Plugin.LocalNotification.Core.Models.AppleOption;
+
 public async Task RequestLocationPermissions()
 {
     try
@@ -72,9 +90,9 @@ public async Task RequestLocationPermissions()
             await LocalNotificationCenter.Current.RequestNotificationPermission(
                 new NotificationPermission
                 {
-                    iOS = 
+                    Apple = 
                     {
-                        LocationAuthorization = iOSLocationAuthorization.Always // or WhenInUse
+                        LocationAuthorization = AppleLocationAuthorization.Always // or WhenInUse
                     }
                 });
         }
@@ -100,6 +118,9 @@ public async Task RequestLocationPermissions()
 Triggers when the user enters the specified area:
 
 ```csharp
+using Plugin.LocalNotification;
+using Plugin.LocalNotification.Core.Models;
+
 var entryNotification = new NotificationRequest
 {
     NotificationId = 1001,
@@ -163,7 +184,7 @@ var repeatingGeofence = new NotificationRequest
             Longitude = 174.78484574983338
         },
         RadiusInMeters = 100,
-        iOS = 
+        Apple = 
         {
             Repeats = true
         },
@@ -207,7 +228,7 @@ public async Task SafeCreateGeofence(Location location)
             throw new ArgumentException("Invalid location coordinates");
 
         // Check existing geofences
-        var pending = await LocalNotificationCenter.Current.GetPendingNotifications();
+        var pending = await LocalNotificationCenter.Current.GetPendingNotificationList();
         if (pending.Count >= GeofenceSettings.MaxGeofences)
         {
             // Remove oldest or handle limit

@@ -4,9 +4,11 @@ Remove all the other TargetFrameworks other than Android and iOS
 
 or
 
-Add preprocessor directives ANDROID || IOS for UseLocalNotification
+Add preprocessor directives for the supported platforms when calling UseLocalNotification
 
 ```cs
+using Plugin.LocalNotification;
+
 public static class MauiProgram
 {
 	public static MauiApp CreateMauiApp()
@@ -14,7 +16,7 @@ public static class MauiProgram
 		var builder = MauiApp.CreateBuilder();
 		builder
 			.UseMauiApp<App>()
-#if ANDROID || IOS
+#if ANDROID || IOS || MACCATALYST || WINDOWS
             .UseLocalNotification()
 #endif
             .ConfigureFonts(fonts =>

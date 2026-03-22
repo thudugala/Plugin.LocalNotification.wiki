@@ -1,7 +1,8 @@
-Switching Jason Serializer and use Newtonsoft.Json when implementing INotificationSerializer 
+Switching JSON Serializer and using Newtonsoft.Json by implementing `INotificationSerializer` from `Plugin.LocalNotification.Json`
 
 ```cs
 using Newtonsoft.Json;
+using Plugin.LocalNotification.Json;
 
 public class MyNotificationSerializer : INotificationSerializer
 {
@@ -12,12 +13,14 @@ public class MyNotificationSerializer : INotificationSerializer
 
 	public virtual string Serialize<TValue>(TValue value)
 	{
-		return JsonSerializer.Serialize(value);
+		return JsonConvert.SerializeObject(value);
 	}
 }    
 ```
 
 ```cs
+using Plugin.LocalNotification;
+
 public static class MauiProgram
 {
 	public static MauiApp CreateMauiApp()
@@ -28,7 +31,7 @@ public static class MauiProgram
                         ....
 			.UseLocalNotification(config =>
 			{
-                        	config.SetSerializer(new MyNotificationSerializer())
+                        	config.SetSerializer(new MyNotificationSerializer());
 			});
                 return builder.Build();
 	}

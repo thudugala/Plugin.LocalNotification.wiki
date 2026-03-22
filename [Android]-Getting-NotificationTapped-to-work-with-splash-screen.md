@@ -1,3 +1,5 @@
+> **Note:** This page applies to **Xamarin.Forms** only (support ended May 1, 2024). In .NET MAUI, splash screen handling is built-in and this workaround is not needed.
+
 Since Xamarin.Forms does not support splashscreen itself, adding new Splashscreen Activity often "breaks" the component initialization at startup
 
 In order to make the NotificationTapped event working, you must pass the data from the original Intent (SplashScreen Activity) to your Main Activity intent.

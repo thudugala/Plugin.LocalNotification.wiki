@@ -16,6 +16,9 @@ Starting with Android 8.0 (API level 26), all notifications must be assigned to 
 ### In .NET MAUI
 
 ```csharp
+using Plugin.LocalNotification;
+using Plugin.LocalNotification.Core.Models.AndroidOption;
+
 public static class MauiProgram
 {
     public static MauiApp CreateMauiApp()
@@ -28,33 +31,33 @@ public static class MauiProgram
                 config.AddAndroid(android =>
                 {
                     // Default channel for general notifications
-                    android.AddChannel(new NotificationChannelRequest
+                    android.AddChannel(new AndroidNotificationChannelRequest
                     {
                         Id = "general_channel",
                         Name = "General",
                         Description = "General notifications",
-                        Importance = NotificationImportance.Default
+                        Importance = AndroidImportance.Default
                     });
 
                     // High-priority channel for important alerts
-                    android.AddChannel(new NotificationChannelRequest
+                    android.AddChannel(new AndroidNotificationChannelRequest
                     {
                         Id = "urgent_channel",
                         Name = "Important Alerts",
                         Description = "Critical notifications that require immediate attention",
-                        Importance = NotificationImportance.High,
+                        Importance = AndroidImportance.High,
                         EnableVibration = true,
                         EnableLights = true,
-                        LightColor = Android.Graphics.Color.Red
+                        LightColor = new AndroidColor { ResourceName = "red" }
                     });
 
                     // Silent channel for background updates
-                    android.AddChannel(new NotificationChannelRequest
+                    android.AddChannel(new AndroidNotificationChannelRequest
                     {
                         Id = "silent_channel",
                         Name = "Silent Updates",
                         Description = "Background updates and non-urgent information",
-                        Importance = NotificationImportance.Low,
+                        Importance = AndroidImportance.Low,
                         EnableVibration = false,
                         EnableSound = false
                     });
@@ -77,22 +80,22 @@ public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompa
 
         // Create default notification channel
         LocalNotificationCenter.CreateNotificationChannel(
-            new Plugin.LocalNotification.Platform.Droid.NotificationChannelRequest
+            new Plugin.LocalNotification.Platform.Droid.AndroidNotificationChannelRequest
             {
                 Id = "general_channel",
                 Name = "General",
                 Description = "General notifications",
-                Importance = NotificationImportance.Default
+                Importance = AndroidImportance.Default
             });
 
         // Create high-priority channel
         LocalNotificationCenter.CreateNotificationChannel(
-            new Plugin.LocalNotification.Platform.Droid.NotificationChannelRequest
+            new Plugin.LocalNotification.Platform.Droid.AndroidNotificationChannelRequest
             {
                 Id = "urgent_channel",
                 Name = "Important Alerts",
                 Description = "Critical notifications",
-                Importance = NotificationImportance.High,
+                Importance = AndroidImportance.High,
                 EnableVibration = true,
                 EnableLights = true
             });
@@ -138,7 +141,7 @@ var urgentNotification = new NotificationRequest
     Android =
     {
         ChannelId = "urgent_channel",
-        Priority = NotificationPriority.High,
+        Priority = AndroidPriority.High,
         TimeoutAfter = TimeSpan.FromHours(1)
     }
 };
@@ -156,7 +159,7 @@ var silentNotification = new NotificationRequest
     Android =
     {
         ChannelId = "silent_channel",
-        Priority = NotificationPriority.Low
+        Priority = AndroidPriority.Low
     }
 };
 await LocalNotificationCenter.Current.Show(silentNotification);

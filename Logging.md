@@ -1,12 +1,18 @@
-From Version 10.0.0 and above
+You can configure internal logging using `LocalNotificationLogger` from the `Plugin.LocalNotification.Core` namespace.
 
-You can set ILogger to monitor internal logs
+`LocalNotificationLogger` has two properties:
+- `Logger` — set an `ILogger` instance to receive internal log messages
+- `LogLevel` — set the minimum log level (default: `LogLevel.Trace`)
 
-For example, you can use DebugLoggerProvider by Microsoft.Extensions.Logging.Debug
+For example, you can use `DebugLoggerProvider` from `Microsoft.Extensions.Logging.Debug`.
 
-### .Net MAUI
+### .NET MAUI
 
 ```cs
+using Microsoft.Extensions.Logging;
+using Plugin.LocalNotification;
+using Plugin.LocalNotification.Core;
+
 public static class MauiProgram
 {
 	public static MauiApp CreateMauiApp()
@@ -17,30 +23,31 @@ public static class MauiProgram
 			...
 			.UseLocalNotification();
 
-        		builder.Services.AddLogging(logging =>
-        		{
-            			logging.AddDebug();
-        		});
+#if DEBUG
+		LocalNotificationLogger.LogLevel = LogLevel.Debug;
+		builder.Logging.AddDebug();
+		builder.Services.AddLogging(configure => configure.AddDebug());
+#endif
 
         	return builder.Build();
 	}
 }
 ```
 
-### Xamarin.Forms
-
-
+### Xamarin.Forms (Support ended on May 1, 2024)
 
 ```cs
- public partial class App : Application
+using Plugin.LocalNotification.Core;
+
+public partial class App : Application
+{
+    public App()
     {
-        public App()
-        {
-            InitializeComponent();
+        InitializeComponent();
 
-            MainPage = new NavigationPage(new MainPage());
+        MainPage = new NavigationPage(new MainPage());
 
-            LocalNotificationCenter.Logger = new DebugLoggerProvider().CreateLogger("LocalNotification.Sample");            
-        }        
+        LocalNotificationLogger.Logger = new DebugLoggerProvider().CreateLogger("LocalNotification.Sample");
     }
+}
 ```

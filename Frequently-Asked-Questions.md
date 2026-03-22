@@ -22,11 +22,11 @@ A: This is by design in Android. The system may slightly delay notifications to 
 
 A: Ensure that:
 1. The NuGet package is installed in your app project
-2. Android Target Framework is set to Android 12+
+2. Android Target Framework is set to Android API 21+
 
 **Q: Error CS0117: 'NotificationCenter' does not contain 'NotifyNotificationTapped'**
 
-A: Update your Android Target Framework to Android 12+
+A: Update your Android Target Framework to Android API 21+
 
 **Q: Vibration pattern isn't working**
 
@@ -70,6 +70,22 @@ A: Check the following:
 
 ## General Questions
 
+**Q: What NuGet packages do I need to install?**
+
+A: The plugin is split into three packages:
+- `Plugin.LocalNotification` — Required. The main notification service.
+- `Plugin.LocalNotification.Core` — Automatically included. Core types and interfaces.
+- `Plugin.LocalNotification.Geofence` — Optional. Install only if you need location-based (geofence) notifications.
+
+**Q: Where are the model classes like `NotificationRequest`?**
+
+A: Models have been moved to the `Plugin.LocalNotification.Core.Models` namespace. You need to add these `using` statements:
+```csharp
+using Plugin.LocalNotification.Core.Models;              // NotificationRequest, NotificationCategory, etc.
+using Plugin.LocalNotification.Core.Models.AndroidOption; // AndroidOptions, AndroidNotificationChannelRequest, etc.
+using Plugin.LocalNotification.Core.Models.AppleOption;  // AppleOptions, AppleActionType, etc.
+```
+
 **Q: Do notifications need to be manually cancelled?**
 
 A: Generally, no, but there are exceptions:
@@ -86,9 +102,8 @@ A: If two notifications use the same ID:
 **Q: Package installation fails with .NET Portable error**
 
 A: The plugin only supports:
-- .NET Standard 2.0/2.1
-- .NET MAUI
-- Xamarin.Forms (support ended May 1, 2024)
+- .NET 10 MAUI
+- Xamarin.Forms (support ended May 1, 2024) with .NET Standard 2.0/2.1
 It does not support Xamarin PCL projects.
 
 ## Legacy Issues (Xamarin.Forms)
