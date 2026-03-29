@@ -32,6 +32,9 @@ The plugin is split into three NuGet packages:
 | Description                  | ✅ | ✅ |
 | Subtitle                     | ✅ | ✅ |
 | Scheduled Notifications      | ✅ | ✅ |
+| Daily / Weekly / Monthly Repeat | ✅ | ✅ |
+| Time Interval Repeat         | ✅ | ✅ |
+| Android Schedule Mode (Exact / Inexact / AlarmClock) | ❌ | ✅ |
 | Custom Sounds               | ✅ | ✅ |
 | Images                      | ✅ | ✅ |
 | Notification Actions        | ✅ | ✅ |
