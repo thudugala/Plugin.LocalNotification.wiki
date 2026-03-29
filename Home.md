@@ -35,6 +35,8 @@ The plugin is split into three NuGet packages:
 | Custom Sounds               | ✅ | ✅ |
 | Images                      | ✅ | ✅ |
 | Notification Actions        | ✅ | ✅ |
+| Inline Reply / Text Input Actions | ✅ | ✅ |
+| iOS Category Options (AppleCategoryOptions) | ✅ | ❌ |
 | Clear Delivered Notifications | ✅ | ✅ |
 | Get Pending Notifications   | ✅ | ✅ |
 | Get Delivered Notifications | ✅ | ✅ |
@@ -42,7 +44,6 @@ The plugin is split into three NuGet packages:
 | Notification Groups         | ✅ | ✅ |
 | Inbox Style Notifications   | ❌ | ✅ |
 | Messaging Style Notifications | ❌ | ✅ |
-| Media Style Notifications   | ❌ | ✅ |
 | Chronometer / Timer Display | ❌ | ✅ |
 | Colorized Notifications     | ❌ | ✅ |
 

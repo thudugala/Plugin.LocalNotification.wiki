@@ -120,43 +120,6 @@ await LocalNotificationCenter.Current.Show(notification);
 
 ---
 
-## Media Style
-
-`AndroidMediaStyle` is designed for media playback notifications. It presents the notification's action buttons as transport controls and can show up to three of them in the compact (collapsed) view.
-
-```csharp
-using Plugin.LocalNotification.Core.Models;
-using Plugin.LocalNotification.Core.Models.AndroidOption;
-
-// Register actions as a category first (see Notification Actions guide)
-var notification = new NotificationRequest
-{
-    NotificationId = 202,
-    Title = "Now Playing",
-    Description = "Dark Side of the Moon — Pink Floyd",
-    CategoryType = NotificationCategoryType.Status, // category with Previous, Play/Pause, Next actions
-    Android =
-    {
-        Style = new AndroidMediaStyle
-        {
-            // Show actions at index 0 (Previous), 1 (Play/Pause), 2 (Next) in compact view
-            ShowActionsInCompactView = [0, 1, 2]
-        }
-    }
-};
-await LocalNotificationCenter.Current.Show(notification);
-```
-
-### Properties
-
-| Property | Type | Description |
-|----------|------|-------------|
-| `ShowActionsInCompactView` | `int[]?` | 0-based indices of the added actions to show in the compact view. Android allows up to 3. |
-| `ContentTitle` | `string?` | Overrides the notification title in the expanded view. |
-| `SummaryText` | `string?` | Footer/summary text. |
-
----
-
 ## Chronometer (Timer Display)
 
 You can replace the notification's timestamp with a running stopwatch or countdown using the `UsesChronometer` and `ChronometerCountDown` properties on `AndroidOptions`. These work independently of the style classes.
@@ -183,7 +146,7 @@ await LocalNotificationCenter.Current.Show(notification);
 
 ## Colorized Background
 
-Setting `Colorized = true` fills the notification background with the colour specified by `AndroidOptions.Color`. This is most visible on devices running Android 9+. It works best with `AndroidMediaStyle` or when `Ongoing = true`.
+Setting `Colorized = true` fills the notification background with the colour specified by `AndroidOptions.Color`. This is most visible on devices running Android 9+. It works best with `Ongoing = true`.
 
 ```csharp
 var notification = new NotificationRequest
