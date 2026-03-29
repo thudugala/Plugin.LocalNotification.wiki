@@ -172,3 +172,69 @@ When `AndroidOptions.Style` is `null` (the default), the plugin automatically ch
 - **BigPicture style** — when `NotificationRequest.Image` is set.
 - **BigText style** — when `NotificationRequest.Description` is non-empty (no image present).
 - **No style** — when both image and description are absent.
+
+---
+
+## Audio Attributes (Sound Routing)
+
+`AndroidOptions.AudioAttributeUsage` controls how Android classifies the notification sound, which determines which volume slider it follows and how it is routed on audio devices.
+
+```csharp
+using Plugin.LocalNotification.Core.Models.AndroidOption;
+
+var notification = new NotificationRequest
+{
+    NotificationId = 205,
+    Title = "Alarm",
+    Sound = "alarm_sound",
+    Android =
+    {
+        AudioAttributeUsage = AndroidAudioAttributeUsage.Alarm
+    }
+};
+await LocalNotificationCenter.Current.Show(notification);
+```
+
+> On Android 8+ (API 26+) the sound is configured on the **notification channel**, so `AudioAttributeUsage` only affects devices running API 25 and below.
+
+### AndroidAudioAttributeUsage values
+
+| Value | Description |
+|-------|-------------|
+| `Notification` *(default)* | Standard notification sound stream. |
+| `Alarm` | Alarm stream — follows the alarm volume slider. |
+| `NotificationRingtone` | Ringtone stream. |
+| `Media` | Media stream — follows the music volume slider. |
+| `VoiceCommunication` | Voice call stream. |
+| `Unknown` | Unknown / unmapped stream. |
+
+---
+
+## LED Notification Lighting
+
+`LedOnMs` and `LedOffMs` on `AndroidOptions` control the LED blink pattern, combined with the `LedColor` ARGB value. These properties only apply on pre-API-26 devices.
+
+```csharp
+var notification = new NotificationRequest
+{
+    NotificationId = 206,
+    Title = "New message",
+    Android =
+    {
+        LedColor = unchecked((int)0xFF00FF00), // green
+        LedOnMs  = 300,   // LED on for 300 ms
+        LedOffMs = 1000   // LED off for 1000 ms
+    }
+};
+await LocalNotificationCenter.Current.Show(notification);
+```
+
+> On Android 8+ (API 26+) the LED is configured per channel (`EnableLights` + `LightColor` on `AndroidNotificationChannelRequest`). The per-notification `LedColor` / `LedOnMs` / `LedOffMs` values are silently ignored by the OS on those devices.
+
+### Properties
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `LedColor` | `int?` | `null` | ARGB colour for the LED. Values matching the `AndroidColor` helpers work here. `null` disables LED. |
+| `LedOnMs` | `int?` | `300` | Milliseconds the LED stays on during each blink. Used only when `LedColor` is set. |
+| `LedOffMs` | `int?` | `1000` | Milliseconds the LED is off during each blink. Used only when `LedColor` is set. |

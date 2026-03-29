@@ -49,6 +49,9 @@ The plugin is split into three NuGet packages:
 | Messaging Style Notifications | ❌ | ✅ |
 | Chronometer / Timer Display | ❌ | ✅ |
 | Colorized Notifications     | ❌ | ✅ |
+| Audio Attribute (usage kind control) | ❌ | ✅ |
+| LED Notification Lighting (colour + on/off timing) | ❌ | ✅ |
+| Foreground Service (persistent background-work notification) | ❌ | ✅ |
 
 ## Documentation
 
@@ -66,6 +69,7 @@ The plugin is split into three NuGet packages:
 ### Platform-Specific Guides
 - [Android Notification Channels](./[Android---=-26]-Notification-Channel)
 - [Android Notification Styles](./[Android]-Notification-Styles)
+- [Android Foreground Service](./[Android]-Foreground-Service)
 - [Android Notification Icon](./[Android]-Icon-customisation)
 - [Android Notification Groups](./[Android]-How-to-group-notifications)
 - [iOS Push Notifications](./[iOS]-Working-with-push-notifications)
